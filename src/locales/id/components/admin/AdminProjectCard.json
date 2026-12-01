@@ -2,5 +2,9 @@
   "select": "Pilih proyek",
   "deselect": "Batalkan pilihan proyek",
   "delete": "Hapus proyek",
-  "updated": "Diperbarui"
+  "updated": "Diperbarui",
+  "pin": "Pin project",
+  "unpin": "Lepas pin project",
+  "pinned": "Di-pin",
+  "pinError": "Gagal mengubah status pin"
 }

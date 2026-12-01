@@ -2,5 +2,9 @@
   "select": "Select project",
   "deselect": "Deselect project",
   "delete": "Delete project",
-  "updated": "Updated"
+  "updated": "Updated",
+  "pin": "Pin project",
+  "unpin": "Unpin project",
+  "pinned": "Pinned",
+  "pinError": "Failed to update pin status"
 }

@@ -1,6 +1,16 @@
 <script setup lang="ts">
 import { useRouter } from "vue-router";
-import { FolderKanban as IconFolderKanban, Trash2 as IconTrash2, Loader2 as IconLoader, Calendar as IconCalendar, Check as IconCheck } from "@lucide/vue";
+import {
+  FolderKanban as IconFolderKanban,
+  Trash2 as IconTrash2,
+  Loader2 as IconLoader,
+  Calendar as IconCalendar,
+  Check as IconCheck,
+  Pin as IconPin,
+  PinOff as IconPinOff,
+} from "@lucide/vue";
+import { useProjectPinMutation } from "@/composables/queries/useProjects";
+import { useToast } from "@/composables/useToast";
 import type Project from "@/types/project";
 import { formatDate } from "@/utils/dateUtil";
 import { useT } from "@/composables/useT";
@@ -32,6 +42,16 @@ const emit = defineEmits<{
 }>();
 
 const router = useRouter();
+const toast = useToast();
+const pinMutation = useProjectPinMutation();
+
+async function togglePin() {
+  try {
+    await pinMutation.mutateAsync({ id: props.project.id, pinned: !props.project.pinned });
+  } catch {
+    toast.error(t("pinError"));
+  }
+}
 
 function handleCardClick() {
   if (props.selectable) {
@@ -106,6 +126,20 @@ const statusBadgeClass = (status: Project["status"]) => {
       <button
         v-if="!selectable"
         type="button"
+        class="p-1.5 rounded-lg shrink-0 hover:bg-primary/10 hover:text-primary disabled:opacity-50 disabled:cursor-not-allowed"
+        :class="project.pinned ? 'text-primary' : 'text-content/50'"
+        :disabled="pinMutation.isPending.value"
+        :aria-label="project.pinned ? t('unpin') : t('pin')"
+        :title="project.pinned ? t('unpin') : t('pin')"
+        @click.stop="togglePin"
+      >
+        <IconLoader v-if="pinMutation.isPending.value" class="size-4 animate-spin" />
+        <IconPinOff v-else-if="project.pinned" class="size-4" />
+        <IconPin v-else class="size-4" />
+      </button>
+      <button
+        v-if="!selectable"
+        type="button"
         class="p-1.5 rounded-lg shrink-0 text-content/50 hover:bg-danger/10 hover:text-danger disabled:opacity-50 disabled:cursor-not-allowed"
         :disabled="deleting"
         :aria-label="t('delete')"
@@ -117,6 +151,13 @@ const statusBadgeClass = (status: Project["status"]) => {
     </div>
 
     <div class="flex flex-wrap items-center gap-1.5">
+      <span
+        v-if="project.pinned"
+        class="inline-flex items-center gap-1 text-[10px] py-1 px-2 font-bold uppercase tracking-wider rounded-md bg-primary text-white"
+      >
+        <IconPin class="size-3" />
+        {{ t("pinned") }}
+      </span>
       <span
         class="text-[10px] py-1 px-2 font-bold uppercase tracking-wider rounded-md"
         :class="statusBadgeClass(project.status)"
@@ -138,7 +179,9 @@ const statusBadgeClass = (status: Project["status"]) => {
 
     <AppTechStackList :tech-stack="project.techStack" size="sm" />
 
-    <div class="flex items-center gap-1.5 pt-3 mt-auto text-xs border-t border-border/50 text-content/50">
+    <div
+      class="flex items-center gap-1.5 pt-3 mt-auto text-xs border-t border-border/50 text-content/50"
+    >
       <IconCalendar class="size-3.5" />
       {{ t("updated") }} {{ formatDate(project.updatedAt) }}
     </div>

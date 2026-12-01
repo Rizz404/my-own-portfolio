@@ -9,6 +9,7 @@
     "updatedAt": "Updated",
     "slug": "Slug",
     "status": "Status",
+    "pinnedAt": "Pinned date",
     "name": "Name",
     "description": "Description",
     "isPublished": "Published",

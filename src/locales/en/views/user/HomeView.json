@@ -12,7 +12,7 @@
     "errorLoad": "Failed to load blogs"
   },
   "latestProjects": {
-    "title": "Latest Projects",
+    "title": "Featured Projects",
     "viewAll": "View all",
     "errorLoad": "Failed to load projects"
   }

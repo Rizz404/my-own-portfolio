@@ -16,6 +16,8 @@
     "title": "Classification"
   },
   "statusLabel": "Status",
+  "pinnedLabel": "Pin as featured project",
+  "pinnedHint": "Pinned projects appear first on the Home page and in the project list.",
   "typesLabel": "Project types",
   "techStack": {
     "title": "Tech stack",

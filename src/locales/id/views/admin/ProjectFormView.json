@@ -16,6 +16,8 @@
     "title": "Klasifikasi"
   },
   "statusLabel": "Status",
+  "pinnedLabel": "Pin sebagai project unggulan",
+  "pinnedHint": "Project yang di-pin tampil paling atas di Home dan daftar project.",
   "typesLabel": "Tipe proyek",
   "techStack": {
     "title": "Tech stack",

@@ -9,6 +9,7 @@
     "updatedAt": "Diperbarui",
     "slug": "Slug",
     "status": "Status",
+    "pinnedAt": "Tanggal pin",
     "name": "Nama",
     "description": "Deskripsi",
     "isPublished": "Dipublikasikan",

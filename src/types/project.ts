@@ -13,6 +13,8 @@ export interface Project {
   techStack: Record<string, string> | null;
   projectTypes: ProjectType[];
   projectLinks: Record<LinkType, string> | null;
+  pinned: boolean;
+  pinnedAt: string | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -75,6 +77,8 @@ export interface ProjectRequest {
   projectTypes?: ProjectType[] | null;
   projectLinks?: Record<LinkType, string> | null;
   deletedImageUrls?: string[] | null;
+  // * null/undefined = gak berubah; pinnedAt diatur backend
+  pinned?: boolean | null;
 }
 
 export interface ProjectMultipartRequest {
@@ -95,6 +99,7 @@ export interface ProjectQueryParams extends BaseQueryParams<SortField<"projects"
   projectTypes?: string;
   linkTypes?: string;
   techStack?: string;
+  pinned?: boolean;
 }
 
 export type { Project as default };

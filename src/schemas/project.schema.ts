@@ -28,6 +28,7 @@ export const projectRequestSchema = z.object({
   projectTypes: z.array(z.enum(ProjectType)).nullable().optional(),
   projectLinks: z.partialRecord(z.enum(LinkType), z.url("Invalid link URL")).nullable().optional(),
   deletedImageUrls: z.array(z.string()).nullable().optional(),
+  pinned: z.boolean().nullable().optional(),
 });
 
 // * Mirror dari ProjectMultipartRequest / UpdateProjectMultipartRequest di src/types/project.ts
@@ -50,6 +51,7 @@ export const projectQueryParamsSchema = createQueryParamsSchema("projects").safe
   projectTypes: z.string().optional(),
   linkTypes: z.string().optional(),
   techStack: z.string().optional(),
+  pinned: z.boolean().optional(),
 });
 
 export type ProjectRequestInput = z.infer<typeof projectRequestSchema>;
