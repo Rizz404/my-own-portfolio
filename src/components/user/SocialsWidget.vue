@@ -1,38 +1,46 @@
 <script setup lang="ts">
+import { computed, type Component } from "vue";
 import IconGithub from "~icons/lucide/github";
 import IconLinkedin from "~icons/lucide/linkedin";
 import IconWhatsapp from "~icons/simple-icons/whatsapp";
 import IconInstagram from "~icons/lucide/instagram";
+import IconX from "~icons/simple-icons/x";
+import IconMail from "~icons/lucide/mail";
+import IconGlobe from "~icons/lucide/globe";
+import IconLink from "~icons/lucide/link";
+import { useProfileQuery } from "@/composables/queries/useProfile";
+import { SocialPlatform } from "@/types/profile";
 
-const socials = [
-  {
-    name: "GitHub",
-    url: "https://github.com/rizz404",
-    icon: IconGithub,
-  },
-  {
-    name: "LinkedIn",
-    url: "https://www.linkedin.com/in/rizqiansyah-ramadhan-37b0b9313",
-    icon: IconLinkedin,
-  },
-  {
-    name: "WhatsApp",
-    url: "https://wa.me/+6287778206856",
-    icon: IconWhatsapp,
-  },
-  {
-    name: "Instagram",
-    url: "https://www.instagram.com/better_call_rizz",
-    icon: IconInstagram,
-  },
-];
+// * Link sosial diatur dari admin (profile.socialLinks), ikonnya dipetakan dari platform
+const platformIcons: Record<SocialPlatform, Component> = {
+  [SocialPlatform.GITHUB]: IconGithub,
+  [SocialPlatform.LINKEDIN]: IconLinkedin,
+  [SocialPlatform.WHATSAPP]: IconWhatsapp,
+  [SocialPlatform.INSTAGRAM]: IconInstagram,
+  [SocialPlatform.X]: IconX,
+  [SocialPlatform.EMAIL]: IconMail,
+  [SocialPlatform.WEBSITE]: IconGlobe,
+  [SocialPlatform.OTHER]: IconLink,
+};
+
+const { data: profile } = useProfileQuery();
+
+const socials = computed(() =>
+  [...(profile.value?.socialLinks ?? [])]
+    .sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity))
+    .map((link) => ({
+      name: link.label || link.platform.charAt(0) + link.platform.slice(1).toLowerCase(),
+      url: link.url,
+      icon: platformIcons[link.platform] ?? IconLink,
+    })),
+);
 </script>
 
 <template>
-  <div class="flex flex-wrap items-center gap-6 mt-8">
+  <div v-if="socials.length" class="flex flex-wrap items-center gap-6 mt-8">
     <a
       v-for="social in socials"
-      :key="social.name"
+      :key="social.url"
       :href="social.url"
       target="_blank"
       rel="noopener noreferrer"

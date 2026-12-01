@@ -4,6 +4,7 @@ import { Clock as IconClock } from "@lucide/vue";
 import SocialsWidget from "@/components/user/SocialsWidget.vue";
 import { useT } from "@/composables/useT";
 import { useLocalizedPath } from "@/composables/useLocalizedPath";
+import { useProfileQuery } from "@/composables/queries/useProfile";
 
 const currentYear = new Date().getFullYear();
 
@@ -31,6 +32,7 @@ const scrollToTop = () => {
 };
 
 const t = useT("components.user.UserFooter");
+const { data: profile } = useProfileQuery();
 const { withLocale } = useLocalizedPath();
 
 const navigateLinks = computed(() => [
@@ -61,11 +63,11 @@ const exploreLinks = computed(() => [
                 alt="Logo"
                 class="object-cover w-6 h-6 rounded-full ring-1 ring-primary/20"
               />
-              <h3 class="text-lg font-bold text-content">Rizqiansyah Ramadhan</h3>
+              <h3 class="text-lg font-bold text-content">{{ profile?.displayName }}</h3>
             </div>
             <!-- max-w-md dihapus agar teks mengalir mengisi lebar kolom -->
             <p class="text-base leading-relaxed text-content/70">
-              {{ t("description") }}
+              {{ profile?.footerDescription }}
             </p>
           </div>
 

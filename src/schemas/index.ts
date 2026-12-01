@@ -3,6 +3,7 @@ export * from "./auth.schema";
 export * from "./blog.schema";
 export * from "./blogAttachment.schema";
 export * from "./experience.schema";
+export * from "./profile.schema";
 export * from "./project.schema";
 export * from "./shared";
 export * from "./skill.schema";

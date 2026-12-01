@@ -4,12 +4,7 @@
     "description": "Punya ide proyek, pertanyaan teknis, atau ingin berkolaborasi? Kirim pesan melalui form di bawah atau hubungi saya langsung lewat email."
   },
   "quickFacts": {
-    "title": "Info Singkat",
-    "items": {
-      "responseTime": "Biasanya membalas dalam 24–48 jam",
-      "openTo": "Terbuka untuk freelance, full-time, dan kolaborasi",
-      "location": "Berbasis di Indonesia (GMT+7)"
-    }
+    "title": "Info Singkat"
   },
   "form": {
     "title": "Kirim Pesan",
@@ -33,8 +28,7 @@
     "copyError": "Gagal menyalin alamat email. Silakan salin secara manual."
   },
   "availability": {
-    "title": "Ketersediaan",
-    "description": "Terbuka untuk peluang software engineering, proyek freelance, dan kolaborasi open-source."
+    "title": "Ketersediaan"
   },
   "socials": {
     "title": "Temukan Saya",

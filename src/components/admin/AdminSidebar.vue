@@ -4,6 +4,7 @@ import { RouterLink, useRouter } from "vue-router";
 import {
   LayoutDashboard as IconLayoutDashboard,
   // FileText as IconFileText, // * ikut nonaktif bareng nav "Blogs" di bawah
+  UserRound as IconUserRound,
   FolderKanban as IconFolderKanban,
   Briefcase as IconBriefcase,
   Sparkles as IconSparkles,
@@ -36,6 +37,7 @@ const navItems = computed(() => [
   // item nav-nya ikut di-comment biar RouterLink gak coba resolve nama route yang gak ada
   // (bakal throw pas render & bikin seluruh halaman admin blank).
   // { label: t("nav.blogs"), icon: IconFileText, to: { name: "AdminBlogs" } },
+  { label: t("nav.profile"), icon: IconUserRound, to: { name: "AdminProfile" } },
   { label: t("nav.projects"), icon: IconFolderKanban, to: { name: "AdminProjects" } },
   { label: t("nav.experiences"), icon: IconBriefcase, to: { name: "AdminExperiences" } },
   { label: t("nav.skills"), icon: IconSparkles, to: { name: "AdminSkills" } },

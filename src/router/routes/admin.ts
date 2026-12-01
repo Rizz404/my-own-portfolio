@@ -20,6 +20,12 @@ export const adminRoutes: RouteRecordRaw[] = [
     },
   },
   {
+    path: "/admin/profile",
+    name: "AdminProfile",
+    component: () => import("@/views/admin/ProfileFormView.vue"),
+    meta: { layout: "admin", requiresAuth: true, titleKey: "views.admin.ProfileFormView.title" },
+  },
+  {
     path: "/admin/projects",
     name: "AdminProjects",
     component: () => import("@/views/admin/ProjectListView.vue"),

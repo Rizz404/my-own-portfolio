@@ -4,12 +4,7 @@
     "description": "Have a project in mind, a technical question, or an opportunity to collaborate? Feel free to reach out using the form below or contact me directly by email."
   },
   "quickFacts": {
-    "title": "Quick Facts",
-    "items": {
-      "responseTime": "Usually replies within 24–48 hours",
-      "openTo": "Open to freelance, full-time opportunities, and collaborations",
-      "location": "Based in Indonesia (GMT+7)"
-    }
+    "title": "Quick Facts"
   },
   "form": {
     "title": "Send a Message",
@@ -33,8 +28,7 @@
     "copyError": "Couldn't copy the email address. Please copy it manually."
   },
   "availability": {
-    "title": "Availability",
-    "description": "Open to software engineering opportunities, freelance projects, and open-source collaborations."
+    "title": "Availability"
   },
   "socials": {
     "title": "Find Me Online",

@@ -14,6 +14,14 @@ import { useT } from "@/composables/useT";
 import { useLocalizedPath } from "@/composables/useLocalizedPath";
 import { fadeUp, revealUp, staggerDelay } from "@/composables/useMotionPresets";
 import { User as IconUser } from "@lucide/vue";
+import { useProfileQuery } from "@/composables/queries/useProfile";
+import { toDisplayHtml } from "@/utils/richText";
+
+// * Judul, isi (rich text dari editor admin), galeri, & CV diatur lewat GET /profile.
+// Isi disanitasi dulu sebelum v-html, sama kayak deskripsi project.
+const { data: profile, isLoading: isProfileLoading } = useProfileQuery();
+const aboutBodyHtml = computed(() => toDisplayHtml(profile.value?.aboutBody));
+const galleryImages = computed(() => profile.value?.galleryImages ?? []);
 
 const params = ref<ExperienceQueryParams>({ page: 1, size: 10 });
 const { data, isLoading, isError, error } = useExperiencesQuery(params);
@@ -50,8 +58,7 @@ const categoryDotClass = (index: number) => categoryDotColors[index % categoryDo
 
 // * Namespace translation buat view ini, ikutin path file JSON-nya:
 // src/locales/<locale>/views/user/AboutView.json
-const NS = "views.user.AboutView";
-const t = useT(NS);
+const t = useT("views.user.AboutView");
 const { withLocale } = useLocalizedPath();
 </script>
 
@@ -59,28 +66,18 @@ const { withLocale } = useLocalizedPath();
   <div class="mt-8 md:mt-12">
     <section class="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:items-start">
       <div class="space-y-6 text-base font-normal leading-relaxed md:text-lg text-content/80">
-        <h1 class="mb-6 text-4xl font-extrabold leading-tight md:text-5xl text-content">
-          {{ t("hero.titleLine1") }} <br class="hidden md:block" />
-          <span class="text-primary">{{ t("hero.titleHighlight") }}</span>
-        </h1>
+        <div v-if="isProfileLoading" class="space-y-4 animate-pulse" aria-hidden="true">
+          <div class="w-3/4 h-12 rounded-lg bg-surface"></div>
+          <div class="w-full h-40 rounded-lg bg-surface"></div>
+        </div>
+        <template v-else-if="profile">
+          <h1 class="mb-6 text-4xl font-extrabold leading-tight md:text-5xl text-content">
+            {{ profile.aboutTitle }} <br class="hidden md:block" />
+            <span class="text-primary">{{ profile.aboutHighlight }}</span>
+          </h1>
 
-        <p class="font-medium text-content">
-          {{ t("hero.greeting") }}
-        </p>
-
-        <p>
-          {{ t("hero.paragraph1") }}
-        </p>
-
-        <i18n-t :keypath="`${NS}.hero.paragraph2`" tag="p">
-          <template #techStack>
-            <strong class="text-content">{{ t("hero.techStack") }}</strong>
-          </template>
-        </i18n-t>
-
-        <p>
-          {{ t("hero.paragraph3") }}
-        </p>
+          <div class="space-y-6 about-body" v-html="aboutBodyHtml"></div>
+        </template>
 
         <p>
           {{ t("hero.usesPagePrefix") }}
@@ -92,29 +89,42 @@ const { withLocale } = useLocalizedPath();
         </p>
       </div>
 
-      <!-- * Placeholder sementara selagi foto asli belum disiapkan -->
       <div v-motion="fadeUp(0.15)" class="grid grid-cols-2 gap-4 mt-8 lg:mt-0 lg:sticky lg:top-24">
-        <div
-          role="img"
-          :aria-label="t('gallery.workingSetupAlt')"
-          class="flex items-center justify-center w-full h-56 transition-transform duration-500 shadow-lg rounded-xl md:h-72 hover:scale-105 bg-surface"
-        >
-          <IconUser class="size-12 md:size-16 text-content/30" />
-        </div>
-        <div
-          role="img"
-          :aria-label="t('gallery.codingSessionAlt')"
-          class="flex items-center justify-center w-full h-56 transition-transform duration-500 shadow-lg rounded-xl md:h-72 hover:scale-105 bg-surface"
-        >
-          <IconUser class="size-12 md:size-16 text-content/30" />
-        </div>
-        <div
-          role="img"
-          :aria-label="t('gallery.outdoorWorkspaceAlt')"
-          class="flex items-center justify-center w-full h-48 col-span-2 transition-transform duration-500 shadow-lg rounded-xl md:h-64 hover:scale-105 bg-surface"
-        >
-          <IconUser class="size-12 md:size-16 text-content/30" />
-        </div>
+        <!-- * Foto terakhir dilebarin 2 kolom kalau jumlahnya ganjil, biar grid-nya gak bolong -->
+        <img
+          v-for="(url, index) in galleryImages"
+          :key="url"
+          :src="url"
+          :alt="profile?.displayName"
+          class="object-cover w-full h-56 transition-transform duration-500 shadow-lg rounded-xl md:h-72 hover:scale-105"
+          :class="{
+            'col-span-2': galleryImages.length % 2 === 1 && index === galleryImages.length - 1,
+          }"
+        />
+        <!-- * Placeholder kalau galeri profile masih kosong -->
+        <template v-if="!galleryImages.length">
+          <div
+            role="img"
+            :aria-label="t('gallery.workingSetupAlt')"
+            class="flex items-center justify-center w-full h-56 transition-transform duration-500 shadow-lg rounded-xl md:h-72 hover:scale-105 bg-surface"
+          >
+            <IconUser class="size-12 md:size-16 text-content/30" />
+          </div>
+          <div
+            role="img"
+            :aria-label="t('gallery.codingSessionAlt')"
+            class="flex items-center justify-center w-full h-56 transition-transform duration-500 shadow-lg rounded-xl md:h-72 hover:scale-105 bg-surface"
+          >
+            <IconUser class="size-12 md:size-16 text-content/30" />
+          </div>
+          <div
+            role="img"
+            :aria-label="t('gallery.outdoorWorkspaceAlt')"
+            class="flex items-center justify-center w-full h-48 col-span-2 transition-transform duration-500 shadow-lg rounded-xl md:h-64 hover:scale-105 bg-surface"
+          >
+            <IconUser class="size-12 md:size-16 text-content/30" />
+          </div>
+        </template>
       </div>
     </section>
 
@@ -163,9 +173,11 @@ const { withLocale } = useLocalizedPath();
       <div v-motion="revealUp()" class="lg:col-span-2">
         <div class="flex items-center justify-between mb-8">
           <h2 class="text-2xl font-bold md:text-3xl text-content">{{ t("experience.title") }}</h2>
-          <AppButton size="sm" variant="secondary" class="rounded-full shadow-sm hover:shadow-md">
-            {{ t("experience.downloadResume") }}
-          </AppButton>
+          <a v-if="profile?.cvUrl" :href="profile.cvUrl" target="_blank" rel="noopener noreferrer">
+            <AppButton size="sm" variant="secondary" class="rounded-full shadow-sm hover:shadow-md">
+              {{ t("experience.downloadResume") }}
+            </AppButton>
+          </a>
         </div>
 
         <AppSkeleton v-if="isLoading" variant="tile" :count="4" />
@@ -203,3 +215,19 @@ const { withLocale } = useLocalizedPath();
     </section>
   </div>
 </template>
+
+<style scoped>
+/* * Tampilan isi about tetap sama kayak versi hardcoded: paragraf pertama (sapaan) lebih
+   tegas, teks bold (mis. tech stack) pakai warna konten penuh. */
+.about-body :deep(p:first-child),
+.about-body :deep(strong) {
+  color: var(--color-content);
+}
+.about-body :deep(p:first-child) {
+  font-weight: 500;
+}
+.about-body :deep(a) {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+</style>

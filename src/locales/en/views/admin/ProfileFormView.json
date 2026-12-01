@@ -1,0 +1,57 @@
+{
+  "title": "Profile",
+  "subtitle": "Public content shown on the Home, About, and Contact pages and in the footer.",
+  "loadErrorTitle": "Failed to load profile",
+  "displayNameLabel": "Display name",
+  "emailLabel": "Public email",
+  "translations": {
+    "title": "Content",
+    "en": "English",
+    "id": "Indonesian"
+  },
+  "fields": {
+    "role": "Role (Home)",
+    "heroDescription": "Hero description (Home)",
+    "aboutTitle": "About title",
+    "aboutHighlight": "About title highlight",
+    "aboutBody": "About content",
+    "availability": "Availability (Contact)",
+    "location": "Location (Contact)",
+    "responseTime": "Response time (Contact)",
+    "openTo": "Open to (Contact)",
+    "footerDescription": "Footer description"
+  },
+  "socials": {
+    "title": "Social links",
+    "hint": "Links are shown in this order. The label is optional; the platform name is used when empty.",
+    "add": "Add link",
+    "empty": "No social links yet.",
+    "urlPlaceholder": "https://...",
+    "labelPlaceholder": "Label (optional)",
+    "remove": "Remove link"
+  },
+  "media": {
+    "title": "Media"
+  },
+  "avatar": {
+    "label": "Profile photo",
+    "choose": "Choose photo",
+    "hint": "Shown on the Home page."
+  },
+  "cv": {
+    "label": "CV (PDF)",
+    "choose": "Choose PDF",
+    "hint": "Used by the Download CV and Download Resume buttons.",
+    "current": "View current CV"
+  },
+  "gallery": {
+    "label": "About gallery",
+    "add": "Add photos"
+  },
+  "remove": "Remove",
+  "save": "Save profile",
+  "saving": "Saving...",
+  "toast": {
+    "updated": "Profile updated"
+  }
+}

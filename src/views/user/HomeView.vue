@@ -20,7 +20,7 @@ import {
 import { fadeUp, staggerDelay } from "@/composables/useMotionPresets";
 import { useT } from "@/composables/useT";
 import { useLocalizedPath } from "@/composables/useLocalizedPath";
-import cvUrl from "@/assets/docs/cv-rizqiansyah-ramadhan.pdf?url";
+import { useProfileQuery } from "@/composables/queries/useProfile";
 
 // * Namespace translation buat view ini, ikutin path file JSON-nya:
 // src/locales/<locale>/views/user/HomeView.json
@@ -35,6 +35,8 @@ const { withLocale } = useLocalizedPath();
 //   error: blogError,
 // } = useBlogsQuery(blogQueryParams);
 
+// * Mode page backend selalu naruh project yang di-pin paling atas (pinnedAt desc), lalu sisanya
+// project terbaru - jadi 4 teratas = project unggulan, otomatis fallback ke yang terbaru.
 const projectQueryParams = ref<ProjectQueryParams>({ page: 1, size: 4 });
 const {
   data: projectResponse,
@@ -50,7 +52,8 @@ const { handleTap: handleAvatarTap } = useSecretTap(() => {
   router.push({ name: "AdminLogin" });
 });
 
-const myPicture: string | null = null;
+// * Konten hero (nama, role, deskripsi, foto, CV) diatur dari admin lewat GET /profile
+const { data: profile, isLoading: isProfileLoading } = useProfileQuery();
 </script>
 
 <template>
@@ -59,22 +62,29 @@ const myPicture: string | null = null;
     <section class="p-6 mt-8 rounded-3xl bg-surface/30 md:mt-12 md:p-10">
       <div class="flex flex-col-reverse items-center justify-between gap-10 md:flex-row">
         <div>
-          <h1 class="mb-2 text-lg font-semibold leading-tight md:text-3xl text-content">
-            {{ t("hero.greeting") }}
-            <strong class="font-bold text-primary">Rizqiansyah Ramadhan</strong>
-          </h1>
-          <!-- * Gradient merah -> maroon (ngikutin gradasi rambut Kita dari merah terang
+          <div v-if="isProfileLoading" class="space-y-4 animate-pulse" aria-hidden="true">
+            <div class="w-64 h-8 rounded-lg bg-surface"></div>
+            <div class="h-14 rounded-lg w-80 bg-surface"></div>
+            <div class="w-full max-w-2xl h-24 rounded-lg bg-surface"></div>
+          </div>
+          <template v-else-if="profile">
+            <h1 class="mb-2 text-lg font-semibold leading-tight md:text-3xl text-content">
+              {{ t("hero.greeting") }}
+              <strong class="font-bold text-primary">{{ profile.displayName }}</strong>
+            </h1>
+            <!-- * Gradient merah -> maroon (ngikutin gradasi rambut Kita dari merah terang
                ke ujung yang lebih gelap), bukan cuma solid text-primary -->
-          <h2
-            class="mb-6 text-4xl font-extrabold leading-tight text-transparent md:text-6xl bg-linear-to-r from-primary to-danger bg-clip-text"
-          >
-            <strong>{{ t("hero.role") }}</strong>
-          </h2>
-          <p
-            class="max-w-2xl mb-8 text-base font-normal leading-relaxed md:text-lg text-content/80"
-          >
-            {{ t("hero.description") }}
-          </p>
+            <h2
+              class="mb-6 text-4xl font-extrabold leading-tight text-transparent md:text-6xl bg-linear-to-r from-primary to-danger bg-clip-text"
+            >
+              <strong>{{ profile.role }}</strong>
+            </h2>
+            <p
+              class="max-w-2xl mb-8 text-base font-normal leading-relaxed md:text-lg text-content/80"
+            >
+              {{ profile.heroDescription }}
+            </p>
+          </template>
 
           <div class="flex flex-wrap items-center gap-3 sm:gap-4">
             <RouterLink :to="withLocale('/about')">
@@ -86,7 +96,12 @@ const myPicture: string | null = null;
                 {{ t("hero.moreButton") }}
               </AppButton>
             </RouterLink>
-            <a :href="cvUrl" target="_blank" rel="noopener noreferrer">
+            <a
+              v-if="profile?.cvUrl"
+              :href="profile.cvUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <AppButton
                 variant="secondary"
                 size="lg"
@@ -109,17 +124,17 @@ const myPicture: string | null = null;
           ></div>
 
           <img
-            v-if="myPicture"
-            :src="myPicture"
-            alt="Rizqiansyah Ramadhan"
+            v-if="profile?.avatarUrl"
+            :src="profile.avatarUrl"
+            :alt="profile.displayName"
             class="relative object-cover rounded-full shadow-xl size-40 md:size-72 ring-4 ring-background select-none"
             @click="handleAvatarTap"
           />
-          <!-- * Placeholder sementara selagi foto asli belum disiapkan -->
+          <!-- * Placeholder kalau profile belum punya foto (atau gagal dimuat) -->
           <div
             v-else
             role="img"
-            aria-label="Rizqiansyah Ramadhan"
+            :aria-label="profile?.displayName"
             class="relative flex items-center justify-center rounded-full shadow-xl select-none size-40 md:size-72 ring-4 ring-background bg-surface"
             @click="handleAvatarTap"
           >
