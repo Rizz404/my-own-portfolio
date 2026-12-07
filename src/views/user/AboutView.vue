@@ -13,7 +13,6 @@ import { computed, ref } from "vue";
 import { useT } from "@/composables/useT";
 import { useLocalizedPath } from "@/composables/useLocalizedPath";
 import { fadeUp, revealUp, staggerDelay } from "@/composables/useMotionPresets";
-import { User as IconUser } from "@lucide/vue";
 import { useProfileQuery } from "@/composables/queries/useProfile";
 import { toDisplayHtml } from "@/utils/richText";
 
@@ -101,29 +100,33 @@ const { withLocale } = useLocalizedPath();
             'col-span-2': galleryImages.length % 2 === 1 && index === galleryImages.length - 1,
           }"
         />
-        <!-- * Placeholder kalau galeri profile masih kosong -->
+        <!-- * Foto statis dipakai selama galeri profile masih kosong -->
         <template v-if="!galleryImages.length">
-          <div
-            role="img"
-            :aria-label="t('gallery.workingSetupAlt')"
-            class="flex items-center justify-center w-full h-56 transition-transform duration-500 shadow-lg rounded-xl md:h-72 hover:scale-105 bg-surface"
-          >
-            <IconUser class="size-12 md:size-16 text-content/30" />
-          </div>
-          <div
-            role="img"
-            :aria-label="t('gallery.codingSessionAlt')"
-            class="flex items-center justify-center w-full h-56 transition-transform duration-500 shadow-lg rounded-xl md:h-72 hover:scale-105 bg-surface"
-          >
-            <IconUser class="size-12 md:size-16 text-content/30" />
-          </div>
-          <div
-            role="img"
-            :aria-label="t('gallery.outdoorWorkspaceAlt')"
-            class="flex items-center justify-center w-full h-48 col-span-2 transition-transform duration-500 shadow-lg rounded-xl md:h-64 hover:scale-105 bg-surface"
-          >
-            <IconUser class="size-12 md:size-16 text-content/30" />
-          </div>
+          <img
+            src="/images/about-workspace.webp"
+            :alt="t('gallery.workingSetupAlt')"
+            width="768"
+            height="768"
+            decoding="async"
+            class="w-full h-56 object-cover transition-transform duration-500 shadow-lg rounded-xl md:h-72 hover:scale-105 bg-surface"
+          />
+          <img
+            src="/images/about-coding.webp"
+            :alt="t('gallery.codingSessionAlt')"
+            width="768"
+            height="768"
+            decoding="async"
+            class="w-full h-56 object-cover transition-transform duration-500 shadow-lg rounded-xl md:h-72 hover:scale-105 bg-surface"
+          />
+          <img
+            src="/images/about-outdoor.webp"
+            :alt="t('gallery.outdoorWorkspaceAlt')"
+            width="1600"
+            height="800"
+            loading="lazy"
+            decoding="async"
+            class="w-full h-48 col-span-2 object-cover transition-transform duration-500 shadow-lg rounded-xl md:h-64 hover:scale-105 bg-surface"
+          />
         </template>
       </div>
     </section>

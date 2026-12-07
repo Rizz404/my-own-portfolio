@@ -15,7 +15,6 @@ import ProjectCard from "@/components/user/ProjectCard.vue";
 import {
   ArrowRight as IconArrowRight,
   Download as IconDownload,
-  User as IconUser,
 } from "@lucide/vue";
 import { fadeUp, staggerDelay } from "@/composables/useMotionPresets";
 import { useT } from "@/composables/useT";
@@ -54,6 +53,8 @@ const { handleTap: handleAvatarTap } = useSecretTap(() => {
 
 // * Konten hero (nama, role, deskripsi, foto, CV) diatur dari admin lewat GET /profile
 const { data: profile, isLoading: isProfileLoading } = useProfileQuery();
+// * Foto statis dipakai selama profile belum punya avatar dari admin
+const DEFAULT_AVATAR = "/images/profile.jpg";
 </script>
 
 <template>
@@ -124,22 +125,15 @@ const { data: profile, isLoading: isProfileLoading } = useProfileQuery();
           ></div>
 
           <img
-            v-if="profile?.avatarUrl"
-            :src="profile.avatarUrl"
-            :alt="profile.displayName"
+            :src="profile?.avatarUrl || DEFAULT_AVATAR"
+            :alt="profile?.displayName ?? 'Rizqiansyah Ramadhan'"
+            width="1024"
+            height="1024"
+            fetchpriority="high"
+            decoding="async"
             class="relative object-cover rounded-full shadow-xl size-40 md:size-72 ring-4 ring-background select-none"
             @click="handleAvatarTap"
           />
-          <!-- * Placeholder kalau profile belum punya foto (atau gagal dimuat) -->
-          <div
-            v-else
-            role="img"
-            :aria-label="profile?.displayName"
-            class="relative flex items-center justify-center rounded-full shadow-xl select-none size-40 md:size-72 ring-4 ring-background bg-surface"
-            @click="handleAvatarTap"
-          >
-            <IconUser class="size-16 md:size-28 text-content/30" />
-          </div>
         </div>
       </div>
 
