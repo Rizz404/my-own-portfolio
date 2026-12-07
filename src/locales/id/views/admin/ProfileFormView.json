@@ -1,0 +1,57 @@
+{
+  "title": "Profil",
+  "subtitle": "Konten publik yang tampil di halaman Home, About, Contact, dan footer.",
+  "loadErrorTitle": "Gagal memuat profil",
+  "displayNameLabel": "Nama tampilan",
+  "emailLabel": "Email publik",
+  "translations": {
+    "title": "Konten",
+    "en": "Inggris",
+    "id": "Indonesia"
+  },
+  "fields": {
+    "role": "Role (Home)",
+    "heroDescription": "Deskripsi hero (Home)",
+    "aboutTitle": "Judul About",
+    "aboutHighlight": "Sorotan judul About",
+    "aboutBody": "Isi About",
+    "availability": "Ketersediaan (Contact)",
+    "location": "Lokasi (Contact)",
+    "responseTime": "Waktu balas (Contact)",
+    "openTo": "Terbuka untuk (Contact)",
+    "footerDescription": "Deskripsi footer"
+  },
+  "socials": {
+    "title": "Link sosial",
+    "hint": "Link tampil sesuai urutan ini. Label opsional; jika kosong, nama platform yang dipakai.",
+    "add": "Tambah link",
+    "empty": "Belum ada link sosial.",
+    "urlPlaceholder": "https://...",
+    "labelPlaceholder": "Label (opsional)",
+    "remove": "Hapus link"
+  },
+  "media": {
+    "title": "Media"
+  },
+  "avatar": {
+    "label": "Foto profil",
+    "choose": "Pilih foto",
+    "hint": "Tampil di halaman Home."
+  },
+  "cv": {
+    "label": "CV (PDF)",
+    "choose": "Pilih PDF",
+    "hint": "Dipakai tombol Download CV dan Download Resume.",
+    "current": "Lihat CV saat ini"
+  },
+  "gallery": {
+    "label": "Galeri About",
+    "add": "Tambah foto"
+  },
+  "remove": "Hapus",
+  "save": "Simpan profil",
+  "saving": "Menyimpan...",
+  "toast": {
+    "updated": "Profil diperbarui"
+  }
+}

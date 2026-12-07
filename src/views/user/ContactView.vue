@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { computed, ref } from "vue";
 import { z } from "zod";
 import AppButton from "@/components/shared/AppButton.vue";
 import AppInput from "@/components/shared/AppInput.vue";
@@ -9,6 +9,7 @@ import { useToast } from "@/composables/useToast";
 import { useT } from "@/composables/useT";
 import { useZodForm } from "@/composables/useZodForm";
 import { fadeUp, revealUp } from "@/composables/useMotionPresets";
+import { useProfileQuery } from "@/composables/queries/useProfile";
 import {
   Copy as IconCopy,
   Check as IconCheck,
@@ -24,9 +25,9 @@ import {
 const t = useT("views.user.ContactView");
 const toast = useToast();
 
-// * Placeholder sementara selagi email publik belum disiapkan, sama kayak URL "username"
-// di SocialsWidget.vue - tinggal ganti pas udah siap dipublish.
-const email = "rizqiansyah404@gmail.com";
+// * Email, quick facts, & availability diatur dari admin lewat GET /profile
+const { data: profile } = useProfileQuery();
+const email = computed(() => profile.value?.email ?? "");
 
 // * Gak ada endpoint backend buat contact message (lihat src/schemas & src/types - gak ada
 // yang mirror ini), jadi schema-nya dideklarasi lokal di sini aja, bukan di src/schemas/.
@@ -54,7 +55,8 @@ const { values, errors, isSubmitting, handleSubmit, validateField, reset } = use
 const onSubmit = handleSubmit(async (data) => {
   const subject = `Portfolio message from ${data.name}`;
   const body = `${data.message}\n\n— ${data.name} (${data.email})`;
-  window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  if (!email.value) return;
+  window.location.href = `mailto:${email.value}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
   toast.success(t("form.mailClientToast"));
   reset();
@@ -62,16 +64,23 @@ const onSubmit = handleSubmit(async (data) => {
 
 // * Kartu "Quick Facts" di sebelah hero - biar section itu gak cuma judul+deskripsi doang
 // yang ngambang sendirian pas layarnya lebar, warnanya gilir 3 dari 4 aksen warna Kita.
-const quickFacts = [
-  { key: "responseTime", icon: IconClock, accentClass: "bg-primary/10 text-primary" },
-  { key: "openTo", icon: IconHandshake, accentClass: "bg-success/10 text-success" },
-  { key: "location", icon: IconMapPin, accentClass: "bg-warning/10 text-warning" },
-];
+const quickFacts = computed(() =>
+  [
+    { key: "responseTime", icon: IconClock, accentClass: "bg-primary/10 text-primary" },
+    { key: "openTo", icon: IconHandshake, accentClass: "bg-success/10 text-success" },
+    { key: "location", icon: IconMapPin, accentClass: "bg-warning/10 text-warning" },
+  ]
+    .map((fact) => ({
+      ...fact,
+      text: profile.value?.[fact.key as "responseTime" | "openTo" | "location"],
+    }))
+    .filter((fact) => fact.text),
+);
 
 const copied = ref(false);
 const copyEmail = async () => {
   try {
-    await navigator.clipboard.writeText(email);
+    await navigator.clipboard.writeText(email.value);
     copied.value = true;
     toast.success(t("email.copiedToast"));
     window.setTimeout(() => (copied.value = false), 2000);
@@ -102,9 +111,7 @@ const copyEmail = async () => {
             >
               <component :is="fact.icon" class="size-4" />
             </span>
-            <span class="text-sm leading-relaxed text-content/80">{{
-              t(`quickFacts.items.${fact.key}`)
-            }}</span>
+            <span class="text-sm leading-relaxed text-content/80">{{ fact.text }}</span>
           </li>
         </ul>
       </div>
@@ -170,7 +177,11 @@ const copyEmail = async () => {
            warning, kancing seragam Kita), ngikutin layout sidebar lg:col-span-1 di
            AboutView.vue -->
       <div class="flex flex-col gap-6">
-        <div v-motion="revealUp(0.1)" class="p-6 border rounded-2xl border-primary/25 bg-primary/5">
+        <div
+          v-if="email"
+          v-motion="revealUp(0.1)"
+          class="p-6 border rounded-2xl border-primary/25 bg-primary/5"
+        >
           <h2 class="flex items-center gap-2 mb-2 text-lg font-bold text-content">
             <span class="rounded-full size-2 bg-primary shrink-0" aria-hidden="true"></span>
             {{ t("email.title") }}
@@ -196,6 +207,7 @@ const copyEmail = async () => {
         </div>
 
         <div
+          v-if="profile?.availability"
           v-motion="revealUp(0.15)"
           class="p-6 border rounded-2xl border-warning/25 bg-warning/5"
         >
@@ -206,7 +218,7 @@ const copyEmail = async () => {
             ></span>
             {{ t("availability.title") }}
           </h2>
-          <p class="text-sm text-content/70">{{ t("availability.description") }}</p>
+          <p class="text-sm text-content/70">{{ profile.availability }}</p>
         </div>
       </div>
     </section>

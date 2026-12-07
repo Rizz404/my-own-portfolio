@@ -36,6 +36,7 @@ export const resourceFilterFields: Record<FilterResource, FilterField[]> = {
     multi("projectTypes", ProjectType),
     multi("linkTypes", LinkType),
     { key: "techStack" },
+    { key: "pinned", type: "boolean" },
   ],
   skills: [multi("category", SkillCategory)],
   uses: [{ key: "search" }, multi("category", Category)],

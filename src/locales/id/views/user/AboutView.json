@@ -1,12 +1,5 @@
 {
   "hero": {
-    "titleLine1": "Membangun software yang andal,",
-    "titleHighlight": "dari development hingga production.",
-    "greeting": "Halo! Saya Rizqiansyah Ramadhan, seorang Software Engineer dengan pengalaman di bidang full-stack development, backend systems, dan pengelolaan infrastruktur production.",
-    "paragraph1": "Ketertarikan saya pada software development berawal dari rasa penasaran tentang bagaimana sebuah aplikasi bekerja, terutama bagaimana frontend, backend, dan database saling terhubung. Seiring waktu, ketertarikan tersebut berkembang menjadi pengalaman dalam membangun aplikasi web dan mobile, mengembangkan API, serta menangani sistem production.",
-    "paragraph2": "Dalam pekerjaan sehari-hari, saya menangani pengembangan aplikasi, integrasi API, pengelolaan database, hingga deployment. Beberapa teknologi yang saya gunakan antara lain {techStack}, serta PostgreSQL, MySQL, dan MongoDB sesuai kebutuhan proyek.",
-    "techStack": "Go, TypeScript, Laravel, Vue.js, dan Flutter",
-    "paragraph3": "Selain development, saya juga terbiasa mengelola server Linux dan infrastruktur production, termasuk monitoring, DNS, SSL/TLS, dan troubleshooting. Saya mengutamakan kode yang mudah di-maintain, pendekatan praktis dalam menyelesaikan masalah, serta terus mempelajari teknologi baru. Saya juga menggunakan AI tools untuk membantu riset teknis, debugging, dan meningkatkan efisiensi workflow development.",
     "usesPagePrefix": "Penasaran dengan perangkat dan tools yang saya gunakan sehari-hari? Kunjungi",
     "usesPageLink": "halaman /uses"
   },

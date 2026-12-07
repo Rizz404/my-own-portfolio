@@ -82,6 +82,14 @@ export const projectService = {
     return response.data;
   },
 
+  async setProjectPinned(id: string, pinned: boolean) {
+    const response = await axiosClient.patch<SuccessResponse<Project>>(
+      `${PROJECT_URL}/${id}/${pinned ? "pin" : "unpin"}`,
+    );
+
+    return response.data;
+  },
+
   async deleteProject(id: string) {
     const response = await axiosClient.delete<SuccessResponse<string>>(`${PROJECT_URL}/${id}`);
 

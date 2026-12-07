@@ -2,6 +2,7 @@
   "brand": "Panel Admin",
   "nav": {
     "dashboard": "Dasbor",
+    "profile": "Profil",
     "blogs": "Blog",
     "projects": "Proyek",
     "experiences": "Pengalaman",

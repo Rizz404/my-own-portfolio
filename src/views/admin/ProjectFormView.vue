@@ -69,6 +69,7 @@ const emptyProjectRequest = (): ProjectRequestInput => ({
   projectTypes: [],
   projectLinks: null,
   deletedImageUrls: [],
+  pinned: false,
 });
 
 const { values, errors, handleSubmit, validateField, reset } = useZodForm(
@@ -320,6 +321,7 @@ async function loadProjectForEdit(id: string) {
       projectTypes: project.projectTypes ?? [],
       projectLinks: project.projectLinks,
       deletedImageUrls: [],
+      pinned: project.pinned,
     });
 
     existingLogoUrl.value = project.logoUrl;
@@ -374,8 +376,11 @@ const jsonTemplate: ProjectJson = {
 const jsonCurrent = computed(() => ({
   translations: values.translations,
   status: values.status,
+  pinned: values.pinned,
   projectTypes: values.projectTypes,
-  techStack: Object.fromEntries(techStackSelections.value.map((tech) => [tech.label, tech.iconUrl])),
+  techStack: Object.fromEntries(
+    techStackSelections.value.map((tech) => [tech.label, tech.iconUrl]),
+  ),
   projectLinks: Object.fromEntries(
     projectLinkRows.value.filter((row) => row.url.trim()).map((row) => [row.type, row.url.trim()]),
   ),
@@ -391,6 +396,7 @@ function applyJson(data: unknown) {
     logoUrl: values.logoUrl,
     imageUrls: values.imageUrls,
     deletedImageUrls: values.deletedImageUrls,
+    pinned: request.pinned ?? values.pinned,
     translations: fillLocales(request.translations, (locale) => ({
       locale,
       name: "",
@@ -410,7 +416,7 @@ function applyJson(data: unknown) {
   }));
 }
 
-const createMutation =useProjectMultipartMutation();
+const createMutation = useProjectMultipartMutation();
 const updateMutation = useProjectUpdateMultipartMutation();
 const activeMutation = computed(() => (isEdit.value ? updateMutation : createMutation));
 const isSaving = computed(() => activeMutation.value.isPending.value);
@@ -545,6 +551,14 @@ const onSubmit = (event?: Event) => {
           class="max-w-xs"
           @blur="validateField('status')"
         />
+        <div>
+          <AppCheckbox
+            :label="t('pinnedLabel')"
+            :model-value="values.pinned ?? false"
+            @update:model-value="values.pinned = $event"
+          />
+          <p class="mt-1 text-xs text-content/50">{{ t("pinnedHint") }}</p>
+        </div>
         <div>
           <p class="block mb-2 text-sm font-medium text-content/80">{{ t("typesLabel") }}</p>
           <div class="flex flex-wrap gap-x-6 gap-y-2">

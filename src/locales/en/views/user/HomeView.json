@@ -1,8 +1,6 @@
 {
   "hero": {
     "greeting": "Hello, I'm",
-    "role": "Software Developer",
-    "description": "I build and maintain web and mobile applications, develop backend APIs, and manage production infrastructure. My work includes system integration, deployment, and Linux server administration, with a focus on reliability and maintainability.",
     "moreButton": "More about me",
     "downloadCVButton": "Download CV"
   },
@@ -12,7 +10,7 @@
     "errorLoad": "Failed to load blogs"
   },
   "latestProjects": {
-    "title": "Latest Projects",
+    "title": "Featured Projects",
     "viewAll": "View all",
     "errorLoad": "Failed to load projects"
   }

@@ -3,7 +3,7 @@ import type { BaseQueryParams, SortDirection } from "@/types/api";
 
 const commonSortFields = ["id", "createdAt", "updatedAt"] as const;
 export const resourceSortFields = {
-  projects: [...commonSortFields, "slug", "status", "name", "description"],
+  projects: [...commonSortFields, "slug", "status", "pinnedAt", "name", "description"],
   blogs: [
     ...commonSortFields,
     "slug",

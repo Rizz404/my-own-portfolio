@@ -1,8 +1,6 @@
 {
   "hero": {
     "greeting": "Halo, saya",
-    "role": "Software Developer",
-    "description": "Saya mengembangkan aplikasi web dan mobile, membangun backend API, serta menangani deployment dan maintenance di lingkungan production. Saya juga terbiasa mengelola server Linux, melakukan integrasi sistem, monitoring, dan troubleshooting agar aplikasi tetap stabil dan mudah dikembangkan.",
     "moreButton": "Lebih lanjut tentang saya",
     "downloadCVButton": "Unduh CV"
   },
@@ -12,7 +10,7 @@
     "errorLoad": "Gagal memuat blog"
   },
   "latestProjects": {
-    "title": "Proyek Terbaru",
+    "title": "Proyek Unggulan",
     "viewAll": "Lihat semua",
     "errorLoad": "Gagal memuat proyek"
   }

@@ -121,6 +121,26 @@ export const useProjectUpdateMultipartMutation = () => {
   });
 };
 
+export const useProjectPinMutation = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ id, pinned }: { id: string; pinned: boolean }) => {
+      return projectService.setProjectPinned(id, pinned);
+    },
+    // * `refetchType: "all"` - lihat komentar panjang di useDeleteProjectMutation().
+    onSuccess: (_data, variables) => {
+      return Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: projectKeys.detail(variables.id),
+          refetchType: "all",
+        }),
+        queryClient.invalidateQueries({ queryKey: projectKeys.lists(), refetchType: "all" }),
+      ]);
+    },
+  });
+};
+
 export const useDeleteProjectMutation = () => {
   const queryClient = useQueryClient();
 

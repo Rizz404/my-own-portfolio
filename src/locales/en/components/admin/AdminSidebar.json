@@ -2,6 +2,7 @@
   "brand": "Admin Panel",
   "nav": {
     "dashboard": "Dashboard",
+    "profile": "Profile",
     "blogs": "Blogs",
     "projects": "Projects",
     "experiences": "Experiences",
