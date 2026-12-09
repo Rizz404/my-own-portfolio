@@ -13,6 +13,7 @@
     "lint:oxlint": "oxlint . --fix",
     "lint:eslint": "eslint . --fix --cache",
     "format": "oxfmt src/",
+    "test": "run-s test:*",
     "test:filters": "node scripts/test-filtering.mjs"
   },
   "dependencies": {
