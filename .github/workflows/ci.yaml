@@ -1,0 +1,36 @@
+name: Continuous Integration
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  frontend:
+    name: Frontend
+    uses: Rizz404/platform-workflows/.github/workflows/ci-node.yaml@4fec5145f857693915572528db4294e679e4adee
+    with:
+      node-version: '26.15.0'
+      package-manager: bun
+      package-manager-version: '1.4.4'
+      working-directory: .
+      run-lint: true
+      run-tests: true
+  security:
+    name: Source Security
+    uses: Rizz404/platform-workflows/.github/workflows/source-security.yaml@4fec5145f857693915572528db4294e679e4adee
+  test:
+    name: Build and Test
+    needs: [frontend, security]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    permissions: {}
+    steps:
+      - name: Verify required checks
+        env:
+          FRONTEND_RESULT: ${{ needs.frontend.result }}
+          SECURITY_RESULT: ${{ needs.security.result }}
+        run: |
+          test "$FRONTEND_RESULT" = success
+          test "$SECURITY_RESULT" = success
