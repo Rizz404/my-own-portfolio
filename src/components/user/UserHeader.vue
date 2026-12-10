@@ -74,7 +74,7 @@ const selectLocale = (preference: LocalePreference) => {
       </RouterLink>
 
       <nav
-        class="flex items-center flex-1 md:justify-center mx-4 overflow-x-auto md:mx-8 gap-6 scrollbar-hide whitespace-nowrap"
+        class="flex items-center flex-1 md:justify-center mx-1 sm:mx-4 overflow-x-auto md:mx-8 gap-3 sm:gap-6 scrollbar-hide whitespace-nowrap"
       >
         <RouterLink
           v-for="navLink in navLinks"
