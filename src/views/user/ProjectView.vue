@@ -7,8 +7,6 @@ import ProjectCard from "@/components/user/ProjectCard.vue";
 import AppSkeleton from "@/components/shared/AppSkeleton.vue";
 import AppError from "@/components/shared/AppError.vue";
 import AppSorting from "@/components/shared/AppSorting.vue";
-import AppAdvancedFilters from "@/components/shared/AppAdvancedFilters.vue";
-import { advancedFilterDefaults } from "@/utils/advancedFilters";
 import AppButton from "@/components/shared/AppButton.vue";
 import { Search as IconSearch } from "@lucide/vue";
 import { fadeUp, staggerDelay } from "@/composables/useMotionPresets";
@@ -20,7 +18,6 @@ import { useQuerySync } from "@/composables/useQuerySync";
 const t = useT("views.user.ProjectView");
 
 const queryParams = ref<ProjectQueryParams>({
-  ...advancedFilterDefaults("projects"),
   page: 1,
   size: 12,
   search: "",
@@ -30,6 +27,9 @@ const queryParams = ref<ProjectQueryParams>({
 
 // * Sinkronin queryParams <-> URL query string SEBELUM bikin ref UI di bawah,
 // biar ref-nya ke-seed dari value yang udah di-override sama URL awal.
+// * Halaman publik sengaja tanpa advanced filter (itu pola admin). Tanpa default key filter,
+// filter lama di localStorage juga gak ikut kepulihin diam-diam; `resource` tetep dipake buat
+// validasi sort dari URL.
 useQuerySync(queryParams, { persistFilters: { resource: "projects" } });
 
 const searchInput = ref(queryParams.value.search ?? "");
@@ -92,8 +92,6 @@ const nextPage = () => {
         <AppSorting v-model="queryParams" resource="projects" compact />
       </div>
     </div>
-
-    <AppAdvancedFilters v-model="queryParams" resource="projects" />
 
     <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
       <AppSkeleton v-if="isLoading" variant="card" :count="8" />

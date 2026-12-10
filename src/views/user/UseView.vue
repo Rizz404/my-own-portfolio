@@ -2,8 +2,6 @@
 import { computed, ref } from "vue";
 import { useUsesQuery } from "@/composables/queries/useUses";
 import AppSorting from "@/components/shared/AppSorting.vue";
-import AppAdvancedFilters from "@/components/shared/AppAdvancedFilters.vue";
-import { advancedFilterDefaults } from "@/utils/advancedFilters";
 import { useQuerySync } from "@/composables/useQuerySync";
 import type { UseQueryParams } from "@/types/use";
 import AppSkeleton from "@/components/shared/AppSkeleton.vue";
@@ -19,12 +17,14 @@ import { useT } from "@/composables/useT";
 const t = useT("views.user.UseView");
 
 const queryParams = ref<UseQueryParams>({
-  ...advancedFilterDefaults("uses"),
   page: 1,
   size: 100,
   sortBy: ["createdAt"],
   sortDir: ["desc"],
 });
+// * Halaman publik sengaja tanpa advanced filter (itu pola admin). Tanpa default key filter,
+// filter lama di localStorage juga gak ikut kepulihin diam-diam; `resource` tetep dipake buat
+// validasi sort dari URL.
 useQuerySync(queryParams, { persistFilters: { resource: "uses" } });
 const { data: response, isLoading, isError, error } = useUsesQuery(queryParams);
 
@@ -79,8 +79,6 @@ const isEmpty = computed(() => hardwareList.value.length === 0 && softwareList.v
         </div>
       </div>
     </div>
-
-    <AppAdvancedFilters v-model="queryParams" resource="uses" />
 
     <div v-if="isLoading" class="space-y-20">
       <div class="p-6 rounded-3xl bg-danger/8 md:p-8">
