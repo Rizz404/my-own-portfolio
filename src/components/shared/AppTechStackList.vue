@@ -21,18 +21,25 @@ withDefaults(
           :src="logoUrl"
           :alt="String(name)"
           loading="lazy"
-          class="object-contain shrink-0"
+          class="object-contain shrink-0 dark:rounded-sm dark:bg-content/90 dark:p-px"
           :class="size === 'sm' ? 'size-3.5' : 'size-4'"
         />
         {{ name }}
       </span>
-      <div v-else class="relative group/tech">
+      <!-- * Logo-logo gelap (GitHub, Express, Next.js, WordPress) ilang di dark mode kalau
+           ditaruh langsung di surface gelap - makanya dikasih alas terang di dark mode -->
+      <div
+        v-else
+        role="img"
+        :aria-label="String(name)"
+        class="relative flex items-center justify-center p-1 rounded-md group/tech bg-surface-raised dark:bg-content/90"
+      >
         <img
           :src="logoUrl"
-          :alt="String(name)"
+          alt=""
           loading="lazy"
-          class="object-contain transition-opacity opacity-70 group-hover/tech:opacity-100"
-          :class="size === 'sm' ? 'size-4' : 'size-5'"
+          class="object-contain"
+          :class="size === 'sm' ? 'size-3.5' : 'size-4'"
         />
         <span
           class="absolute z-10 px-2 py-1 mb-1.5 text-xs font-medium tracking-wide whitespace-nowrap -translate-x-1/2 -translate-y-1 rounded-md shadow-sm pointer-events-none opacity-0 bottom-full left-1/2 bg-content text-background transition-all duration-150 group-hover/tech:opacity-100 group-hover/tech:translate-y-0"
