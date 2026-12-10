@@ -45,6 +45,8 @@ export const useI18nStore = defineStore("i18n", () => {
     (locale) => {
       i18n.global.locale.value = locale;
       setAcceptLanguage(locale);
+      // * Biar screen reader & hyphenation browser tahu bahasa halaman yang aktif
+      document.documentElement.lang = locale;
     },
     { immediate: true },
   );
