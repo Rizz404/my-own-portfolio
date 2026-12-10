@@ -57,8 +57,9 @@ const statusBadgeClass = computed(() => {
       return "bg-info text-white";
     case "maintenance":
       return "bg-warning text-content";
+    // * Archived = selesai/gak dilanjut, bukan gagal - jadi netral, bukan danger
     case "archived":
-      return "bg-danger text-white";
+      return "bg-secondary text-content";
     case "inactive":
     default:
       return "bg-secondary text-content";
@@ -114,7 +115,7 @@ const statusBadgeClass = computed(() => {
         type="button"
         :aria-label="t('previousImage')"
         @click.prevent="prevImage"
-        class="absolute left-2 top-1/2 -translate-y-1/2 flex size-11 items-center justify-center rounded-full bg-black/70 text-white shadow-sm ring-1 ring-white/10 opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity hover:bg-black/90 z-10"
+        class="absolute left-2 top-1/2 -translate-y-1/2 hidden md:flex size-11 items-center justify-center rounded-full bg-black/70 text-white shadow-sm ring-1 ring-white/10 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity hover:bg-black/90 z-10"
       >
         <IconChevronLeft class="w-5 h-5" />
       </button>
@@ -123,7 +124,7 @@ const statusBadgeClass = computed(() => {
         type="button"
         :aria-label="t('nextImage')"
         @click.prevent="nextImage"
-        class="absolute right-2 top-1/2 -translate-y-1/2 flex size-11 items-center justify-center rounded-full bg-black/70 text-white shadow-sm ring-1 ring-white/10 opacity-100 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity hover:bg-black/90 z-10"
+        class="absolute right-2 top-1/2 -translate-y-1/2 hidden md:flex size-11 items-center justify-center rounded-full bg-black/70 text-white shadow-sm ring-1 ring-white/10 md:opacity-0 md:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity hover:bg-black/90 z-10"
       >
         <IconChevronRight class="w-5 h-5" />
       </button>

@@ -61,7 +61,7 @@ const statusBadgeClass = computed(() => {
     case "maintenance":
       return "bg-warning/10 text-warning border-warning/20";
     case "archived":
-      return "bg-danger/10 text-danger border-danger/20";
+      return "bg-surface-raised text-content/70 border-border/50";
     case "inactive":
     default:
       return "bg-surface-raised text-content border-border/50";
