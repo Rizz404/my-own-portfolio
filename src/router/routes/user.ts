@@ -1,12 +1,13 @@
-import { RouterView, type RouteRecordRaw } from "vue-router";
+import type { RouteRecordRaw } from "vue-router";
 import HomeView from "@/views/user/HomeView.vue";
 import { SUPPORTED_LOCALES } from "@/i18n";
 
 // * Semua route publik dibungkus 1 parent dinamis `/:locale(en|id)` biar bahasa kebawa di
 // URL-nya (mis. /en/about, /id/projects) - lihat router/index.ts buat redirect path yang
-// belum ada prefix locale-nya + sinkronisasi ke i18nStore. `component: RouterView` di
-// parent cuma passthrough (gak nambah shell baru), UserLayout tetep yang nentuin shell
-// (lihat App.vue). meta.layout tetep ditulis eksplisit di tiap child (bukan cuma di
+// belum ada prefix locale-nya + sinkronisasi ke i18nStore. Parent sengaja gak punya
+// `component` (bukan RouterView passthrough): RouterView passthrough di dalam <Transition>
+// UserLayout bikin warning VUE_ROUTER_R0060 & transisi halaman gak kena ke view aslinya.
+// UserLayout tetep yang nentuin shell (lihat App.vue). meta.layout tetep ditulis eksplisit di tiap child (bukan cuma di
 // parent) biar konsisten sama filosofi "gak ada default tersembunyi" di bawah + TS
 // RouteMeta gak nge-infer inheritance dari parent secara statis.
 //
@@ -17,7 +18,6 @@ import { SUPPORTED_LOCALES } from "@/i18n";
 export const userRoutes: RouteRecordRaw[] = [
   {
     path: `/:locale(${SUPPORTED_LOCALES.join("|")})`,
-    component: RouterView,
     meta: { layout: "user" },
     children: [
       {

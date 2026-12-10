@@ -12,7 +12,7 @@ import UserFooter from "@/components/user/UserFooter.vue";
       <UserHeader />
       <section class="grow">
         <RouterView v-slot="{ Component, route }">
-          <Transition name="page">
+          <Transition name="page" mode="out-in">
             <component :is="Component" :key="route.path" />
           </Transition>
         </RouterView>
