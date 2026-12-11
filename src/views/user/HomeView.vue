@@ -2,7 +2,7 @@
 import { useProjectsQuery } from "@/composables/queries/useProjects";
 // import { useBlogsQuery } from "@/composables/queries/useBlogs";
 import SocialsWidget from "@/components/user/SocialsWidget.vue";
-import { ref } from "vue";
+import { computed, ref } from "vue";
 import { useRouter } from "vue-router";
 import { useSecretTap } from "@/composables/useSecretTap";
 import type { ProjectQueryParams } from "@/types/project";
@@ -11,11 +11,14 @@ import AppSkeleton from "@/components/shared/AppSkeleton.vue";
 import AppError from "@/components/shared/AppError.vue";
 import AppButton from "@/components/shared/AppButton.vue";
 // import BlogCard from "@/components/user/BlogCard.vue";
-import ProjectCard from "@/components/user/ProjectCard.vue";
+import PinnedProjectCard from "@/components/user/PinnedProjectCard.vue";
 import {
   ArrowRight as IconArrowRight,
   Download as IconDownload,
+  Eye as IconEye,
 } from "@lucide/vue";
+import { useCvFile } from "@/composables/useCvFile";
+import { sortPinned } from "@/utils/project";
 import { fadeUp, staggerDelay } from "@/composables/useMotionPresets";
 import { useT } from "@/composables/useT";
 import { useLocalizedPath } from "@/composables/useLocalizedPath";
@@ -35,14 +38,22 @@ const { withLocale } = useLocalizedPath();
 // } = useBlogsQuery(blogQueryParams);
 
 // * Mode page backend selalu naruh project yang di-pin paling atas (pinnedAt desc), lalu sisanya
-// project terbaru - jadi 4 teratas = project unggulan, otomatis fallback ke yang terbaru.
-const projectQueryParams = ref<ProjectQueryParams>({ page: 1, size: 4 });
+// project terbaru. Ambil 6 biar pinned yang paling awal di-pin tetap kebagian, lalu tampilkan 3.
+// Belum ada yang di-pin -> otomatis 3 project terbaru.
+const projectQueryParams = ref<ProjectQueryParams>({ page: 1, size: 6 });
 const {
   data: projectResponse,
   isLoading: isProjectLoading,
   isError: isProjectError,
   error: projectError,
 } = useProjectsQuery(projectQueryParams);
+const pinnedProjects = computed(() =>
+  sortPinned((projectResponse.value?.data ?? []).filter((project) => project.pinned)),
+);
+const hasPinned = computed(() => pinnedProjects.value.length > 0);
+const shownProjects = computed(() =>
+  (hasPinned.value ? pinnedProjects.value : (projectResponse.value?.data ?? [])).slice(0, 3),
+);
 
 // * Ke admin: tap foto profil 5x beruntun buat ke halaman
 // login admin, tanpa nambah tombol/link admin yang keliatan di UI publik.
@@ -55,6 +66,8 @@ const { handleTap: handleAvatarTap } = useSecretTap(() => {
 const { data: profile, isLoading: isProfileLoading } = useProfileQuery();
 // * Foto statis dipakai selama profile belum punya avatar dari admin
 const DEFAULT_AVATAR = "/images/profile.jpg";
+
+const { cvUrl, view: viewCv, download: downloadCv } = useCvFile();
 </script>
 
 <template>
@@ -97,21 +110,26 @@ const DEFAULT_AVATAR = "/images/profile.jpg";
                 {{ t("hero.moreButton") }}
               </AppButton>
             </RouterLink>
-            <a
-              v-if="profile?.cvUrl"
-              :href="profile.cvUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <template v-if="cvUrl">
               <AppButton
                 variant="secondary"
                 size="lg"
                 class="gap-2 transition-shadow rounded-full shadow-sm hover:shadow-md"
+                @click="downloadCv"
               >
-                <IconDownload class="size-4" />
+                <IconDownload class="size-4" aria-hidden="true" />
                 {{ t("hero.downloadCVButton") }}
               </AppButton>
-            </a>
+              <AppButton
+                variant="secondary"
+                size="lg"
+                class="gap-2 transition-shadow rounded-full shadow-sm hover:shadow-md"
+                @click="viewCv"
+              >
+                <IconEye class="size-4" aria-hidden="true" />
+                {{ t("hero.viewCVButton") }}
+              </AppButton>
+            </template>
           </div>
         </div>
         <div class="relative shrink-0 group">
@@ -182,7 +200,11 @@ const DEFAULT_AVATAR = "/images/profile.jpg";
         <!-- * Aksen success (hijau-kuning, mata Kita) khusus buat identitas section Projects -->
         <h2 class="flex items-center gap-2.5 text-2xl font-bold md:text-3xl">
           <span class="rounded-full size-2.5 bg-danger shrink-0" aria-hidden="true"></span>
-          {{ t("latestProjects.title") }}
+          {{
+            hasPinned || isProjectLoading
+              ? t("latestProjects.title")
+              : t("latestProjects.latestTitle")
+          }}
         </h2>
         <RouterLink
           :to="withLocale('/projects')"
@@ -193,16 +215,16 @@ const DEFAULT_AVATAR = "/images/profile.jpg";
         </RouterLink>
       </div>
 
-      <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <AppSkeleton v-if="isProjectLoading" variant="card" :count="4" />
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <AppSkeleton v-if="isProjectLoading" variant="card" :count="3" />
         <AppError
           v-else-if="isProjectError"
           :title="t('latestProjects.errorLoad')"
           :message="projectError?.message"
         />
-        <ProjectCard
+        <PinnedProjectCard
           v-else
-          v-for="(project, index) in projectResponse?.data"
+          v-for="(project, index) in shownProjects"
           :key="project.id"
           v-motion="fadeUp(staggerDelay(index))"
           :project="project"
