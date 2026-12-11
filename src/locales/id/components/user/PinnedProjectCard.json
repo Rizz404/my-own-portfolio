@@ -1,7 +1,6 @@
 {
   "imageAlt": "Tangkapan layar {name}",
   "type": "Jenis",
-  "stack": "Teknologi",
   "status": {
     "active": "Aktif",
     "maintenance": "Dipelihara",

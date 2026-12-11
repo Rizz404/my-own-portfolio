@@ -42,7 +42,7 @@ const logos = computed(() => Object.entries(props.project.techStack ?? {}).slice
 
 <template>
   <div
-    class="absolute inset-0 flex items-center justify-center overflow-hidden bg-surface placeholder-dots"
+    class="absolute inset-0 flex items-center justify-center overflow-hidden bg-surface surface-dots"
     aria-hidden="true"
   >
     <!-- * Thumbnail kecil: cuma bingkai + ikon jenis -->
@@ -130,14 +130,3 @@ const logos = computed(() => Object.entries(props.project.techStack ?? {}).slice
     </div>
   </div>
 </template>
-
-<style scoped>
-/* Pola titik halus dari warna konten, ikut tema */
-.placeholder-dots {
-  background-image: radial-gradient(
-    color-mix(in oklab, var(--color-content) 12%, transparent) 1px,
-    transparent 1px
-  );
-  background-size: 14px 14px;
-}
-</style>

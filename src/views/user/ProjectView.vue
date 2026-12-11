@@ -6,6 +6,8 @@ import type { ProjectQueryParams } from "@/types/project";
 import PinnedProjectCard from "@/components/user/PinnedProjectCard.vue";
 import ProjectPlaceholder from "@/components/user/ProjectPlaceholder.vue";
 import AppTechStackList from "@/components/shared/AppTechStackList.vue";
+import ProjectQuickLinks from "@/components/user/ProjectQuickLinks.vue";
+import StatusDot from "@/components/user/StatusDot.vue";
 import AppError from "@/components/shared/AppError.vue";
 import AppSorting from "@/components/shared/AppSorting.vue";
 import AppAdvancedFilters from "@/components/shared/AppAdvancedFilters.vue";
@@ -16,7 +18,7 @@ import { fadeUp, staggerDelay } from "@/composables/useMotionPresets";
 import { useT } from "@/composables/useT";
 import { useQuerySync } from "@/composables/useQuerySync";
 import { useLocalizedPath } from "@/composables/useLocalizedPath";
-import { formatEnumLabel, sortPinned, statusDotClass, statusTone } from "@/utils/project";
+import { formatEnumLabel, sortPinned } from "@/utils/project";
 
 // * Namespace translation buat view ini, ikutin path file JSON-nya:
 // src/locales/<locale>/views/user/ProjectView.json
@@ -225,63 +227,63 @@ const clearFilters = () => {
         <ol
           class="overflow-hidden border divide-y rounded-2xl border-border/30 divide-border/30 bg-surface/20"
         >
-          <li v-for="project in projects" :key="project.id">
-            <RouterLink
-              :to="withLocale(`/projects/${project.id}`)"
-              class="grid grid-cols-[5.5rem_minmax(0,1fr)] sm:grid-cols-[8rem_minmax(0,1fr)_auto] gap-3 sm:gap-5 items-center p-3 sm:px-5 sm:py-4 transition-colors group hover:bg-surface/60 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
-            >
-              <div class="relative overflow-hidden aspect-video rounded-lg bg-surface">
-                <img
-                  v-if="project.imageUrls?.[0]"
-                  :src="project.imageUrls[0]"
-                  :alt="tCard('imageAlt', { name: project.name })"
-                  loading="lazy"
-                  decoding="async"
-                  class="absolute inset-0 object-contain w-full h-full"
-                />
-                <ProjectPlaceholder v-else :project="project" size="sm" />
-              </div>
-              <div class="min-w-0">
-                <h3
-                  class="text-base font-bold leading-snug wrap-break-word transition-colors sm:text-lg text-content group-hover:text-primary"
+          <li
+            v-for="project in projects"
+            :key="project.id"
+            class="relative grid grid-cols-[5.5rem_minmax(0,1fr)] sm:grid-cols-[8rem_minmax(0,1fr)_auto] gap-3 sm:gap-5 items-center p-3 sm:px-5 sm:py-4 transition-colors group hover:bg-surface/60"
+          >
+            <div class="relative overflow-hidden aspect-video rounded-lg bg-surface">
+              <img
+                v-if="project.imageUrls?.[0]"
+                :src="project.imageUrls[0]"
+                :alt="tCard('imageAlt', { name: project.name })"
+                loading="lazy"
+                decoding="async"
+                class="absolute inset-0 object-contain w-full h-full"
+              />
+              <ProjectPlaceholder v-else :project="project" size="sm" />
+            </div>
+            <div class="min-w-0">
+              <h3
+                class="text-base font-bold leading-snug wrap-break-word transition-colors sm:text-lg text-content group-hover:text-primary"
+              >
+                <!-- * Stretched link: seluruh baris bisa diklik, link cepat & logo duduk di atasnya -->
+                <RouterLink
+                  :to="withLocale(`/projects/${project.id}`)"
+                  class="outline-none after:absolute after:inset-0 focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-primary"
                 >
                   {{ project.name }}
-                </h3>
-                <p
-                  v-if="project.projectTypes.length"
-                  class="mt-0.5 text-sm truncate text-content/70"
-                >
-                  {{ project.projectTypes.map(formatEnumLabel).join(" · ") }}
-                </p>
-                <AppTechStackList
-                  :tech-stack="project.techStack"
-                  size="sm"
-                  :max="8"
-                  class="mt-2 gap-1.5!"
-                />
-                <!-- * Mobile: status pindah ke bawah judul (kolom status cuma muncul mulai sm) -->
-                <p
-                  class="inline-flex items-center gap-1.5 mt-2 text-xs font-semibold sm:hidden text-content/75"
-                >
-                  <span
-                    class="rounded-full size-2"
-                    :class="statusDotClass[statusTone(project)]"
-                    aria-hidden="true"
-                  ></span>
-                  {{ tCard(`status.${project.status}`) }}
-                </p>
-              </div>
-              <span
-                class="items-center hidden gap-1.5 text-sm font-semibold sm:inline-flex whitespace-nowrap text-content/80"
-              >
+                </RouterLink>
+              </h3>
+              <p v-if="project.projectTypes.length" class="mt-0.5 text-sm truncate text-content/70">
+                {{ project.projectTypes.map(formatEnumLabel).join(" · ") }}
+              </p>
+              <AppTechStackList
+                :tech-stack="project.techStack"
+                size="sm"
+                :max="8"
+                class="relative z-10 mt-2 gap-1.5! w-fit max-w-full"
+              />
+              <!-- * Mobile: status & link cepat pindah ke bawah (kolom kanan cuma muncul mulai sm) -->
+              <div class="flex items-center justify-between gap-2 mt-2 sm:hidden">
                 <span
-                  class="rounded-full size-2"
-                  :class="statusDotClass[statusTone(project)]"
-                  aria-hidden="true"
-                ></span>
+                  class="inline-flex items-center gap-1.5 text-xs font-semibold text-content/75"
+                >
+                  <StatusDot :project="project" />
+                  {{ tCard(`status.${project.status}`) }}
+                </span>
+                <ProjectQuickLinks :project="project" />
+              </div>
+            </div>
+            <div class="flex-col items-end hidden gap-1 sm:flex">
+              <span
+                class="inline-flex items-center gap-1.5 text-sm font-semibold whitespace-nowrap text-content/80"
+              >
+                <StatusDot :project="project" />
                 {{ tCard(`status.${project.status}`) }}
               </span>
-            </RouterLink>
+              <ProjectQuickLinks :project="project" class="-mr-2" />
+            </div>
           </li>
         </ol>
 

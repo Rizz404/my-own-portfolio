@@ -102,7 +102,7 @@ The site is a small warm stage. The red accent works like a stage light: it mark
 
 Forms are gently rounded everywhere. Sections sit in soft rounded washes, cards are rounded panels with a thin border, and hero actions are pill-shaped. Density is relaxed: generous section gaps, short copy, one idea per block. Motion is light: fade-up entrances, short color transitions, page fades, all disabled under reduced motion.
 
-The palette comes from Ikuyo Kita (Kessoku Band): red hair for the primary, yellow-green eyes for success, the gold uniform button for warning, the maroon ribbon for danger. The reference stays implicit in the UI.
+The palette comes from Ikuyo Kita (Kessoku Band): red hair for the primary, yellow-green eyes for success, the gold uniform button for warning, the maroon ribbon for danger. Beyond the palette, the only direct reference is the faint Kita halftone texture behind content.
 
 Rejected directions: square or sharp-cornered framing (4px "museum" frames), gold picture frames and placards, formal gallery wording.
 
@@ -154,7 +154,7 @@ Centered container with page padding, a sticky header (64px, 80px at md) with bl
 
 ## Elevation & Depth
 
-Mostly tonal: depth comes from translucent warm surfaces and thin borders. Shadows are small and appear on buttons (`shadow-sm`, `shadow-md` on hover) and the hero portrait (`shadow-xl`). The hero portrait also has a soft red-and-gold glow.
+Mostly tonal: depth comes from translucent warm surfaces and thin borders. Behind the content, faint halftone silhouettes of Ikuyo Kita sit at the page edges (see Kita Texture), so large dark areas are not flat. Shadows are small and appear on buttons (`shadow-sm`, `shadow-md` on hover) and the hero portrait (`shadow-xl`). The hero portrait also has a soft red-and-gold glow.
 
 **The Soft Lift Rule.** Surfaces are flat at rest; hover adds a border/color change and at most a small shadow.
 
@@ -177,10 +177,19 @@ Rounded everywhere. Controls 8px, inputs and image wells 12px, cards 16px, secti
 - **Internal Padding:** 12–16px.
 
 ### Pinned Project Card (signature)
-A rounded card holding a contained screenshot in a rounded well, then a fact label: a status dot with its label, the project name, and a two-row definition list (Type, Stack) aligned across cards. Without an image, the well shows the project name set large. Its list form (Projects catalogue) is a rounded panel of rows: thumbnail, name, type, a row of stack logo icons, status. The catalogue loads more rows on scroll, with a "load more" button kept for keyboard users and retries.
+A rounded card holding a contained screenshot in a rounded well, then a fact label: a status dot with its label and the project's quick links on one line, the project name, the Type row, and a row of stack logo icons pinned to the bottom of the card. The whole card is clickable through a stretched link on the title; quick links and logos sit above it. Without an image, the well shows the project name set large. Its list form (Projects catalogue) is a rounded panel of rows: thumbnail, name, type, a row of stack logo icons, status. The catalogue loads more rows on scroll, with a "load more" button kept for keyboard users and retries.
+
+### Quick Links
+Up to 3 icon links per project from its real links, most convincing first: live demo or website, then source (GitHub, GitLab), then stores and packages. 32px rounded hit areas, ink at 70%, red on hover.
+
+### Status Dot
+Live projects (active or maintained) get a slow expanding ring around the green dot (2.4s, ease-out), so running work stands out; other states are static. The ring is off under reduced motion.
+
+### Kita Texture
+Halftone dot silhouettes made from background-free cut-outs in ssets/kita/ (un run textures writes public/images/kita/halftone/), filled with Kita Red at 7% (light) / 9% (dark) opacity. One piece per ~700px of page height, capped at 5 (2 on small screens), alternating edges, partly off-screen, 12-34rem wide (bigger pieces sit further off-screen), no image repeated on a page. Size, height and tilt are seeded by the route name and positioned in pixels, so each page differs, never jumps, and pieces only get added as the page grows. Decorative only: behind content, ria-hidden, no pointer events.
 
 ### Tech Stack Logos
-Real logos from the project's stack. Cards use logo + name chips (max 6, then "+N"); catalogue rows use icon-only tiles with a hover tooltip. In dark mode every logo sits on a light backing so dark marks (GitHub, Express, Next.js) stay visible.
+Real logos from the project's stack. Cards and catalogue rows use icon-only tiles with a hover tooltip (cards max 10, rows max 8, then "+N"). In dark mode every logo sits on a light backing so dark marks (GitHub, Express, Next.js) stay visible.
 
 ### Project Placeholder
 Projects without a screenshot get a frame by project type on a faint dot grid: a terminal window for backend/API (name after a red `$`), a phone frame for mobile, a package window for libraries, an app window otherwise. The window bar's three dots are Kita Red, Button Gold and Eye Green. Large frames show the name and up to 4 real stack logos; catalogue thumbnails show the frame and a type icon only.

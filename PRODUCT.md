@@ -38,7 +38,7 @@ A full-stack engineer who also runs what they build: web and mobile apps, backen
 ## Brand Commitments
 
 - Name: Rizqiansyah (short) / Rizqiansyah Ramadhan (full).
-- The color identity inspired by Ikuyo Kita (Kessoku Band) is binding: red hair (primary), yellow-green eyes, gold uniform button, maroon ribbon and shoes. The reference stays implicit in the UI; the Colophon credits it.
+- The color identity inspired by Ikuyo Kita (Kessoku Band) is binding: red hair (primary), yellow-green eyes, gold uniform button, maroon ribbon and shoes. Beyond the palette, the UI carries only faint halftone textures of Kita behind content (owner's decision, 2026-12-11); the Colophon credits the reference.
 - Real photographs of Rizqiansyah: a formal portrait on Home and work-setting photos on About.
 - The anime-style avatar logo (`public/images/logo.png`).
 

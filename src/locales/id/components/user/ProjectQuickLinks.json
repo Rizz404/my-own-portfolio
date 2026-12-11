@@ -1,0 +1,21 @@
+{
+  "open": "Buka {link} untuk {name}",
+  "types": {
+    "demo": "Demo",
+    "website": "Situs web",
+    "github": "GitHub",
+    "gitlab": "GitLab",
+    "bitbucket": "Bitbucket",
+    "source_code": "Kode sumber",
+    "playstore": "Google Play",
+    "appstore": "App Store",
+    "npm": "npm",
+    "dockerhub": "Docker Hub",
+    "documentation": "Dokumentasi",
+    "api_docs": "Dokumentasi API",
+    "figma": "Figma",
+    "video": "Video",
+    "staging": "Staging",
+    "other": "Tautan"
+  }
+}
