@@ -2,7 +2,8 @@
   "hero": {
     "greeting": "Halo, saya",
     "moreButton": "Lebih lanjut tentang saya",
-    "downloadCVButton": "Unduh CV"
+    "downloadCVButton": "Unduh CV",
+    "viewCVButton": "Lihat CV"
   },
   "latestBlogs": {
     "title": "Blog Terbaru",
@@ -10,7 +11,8 @@
     "errorLoad": "Gagal memuat blog"
   },
   "latestProjects": {
-    "title": "Proyek Unggulan",
+    "title": "Proyek Pilihan",
+    "latestTitle": "Proyek Terbaru",
     "viewAll": "Lihat semua",
     "errorLoad": "Gagal memuat proyek"
   }

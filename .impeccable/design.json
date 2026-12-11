@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T12:00:00Z",
+  "title": "Design System: Rizqiansyah",
+  "extensions": {
+    "colorMeta": {
+      "primary": { "role": "primary", "displayName": "Kita Red", "canonical": "oklch(0.55 0.19 25)" },
+      "success": { "role": "status", "displayName": "Eye Green", "canonical": "oklch(0.68 0.15 120)" },
+      "warning": { "role": "status", "displayName": "Button Gold", "canonical": "oklch(0.78 0.15 90)" },
+      "danger": { "role": "status", "displayName": "Ribbon Maroon", "canonical": "oklch(0.5 0.2 25)" },
+      "background": { "role": "neutral", "displayName": "Cream Paper", "canonical": "oklch(0.99 0.004 90)" },
+      "background-dark": { "role": "neutral", "displayName": "Maroon Night", "canonical": "oklch(0.16 0.016 25)" },
+      "content": { "role": "neutral", "displayName": "Ink", "canonical": "oklch(0.18 0.015 25)" }
+    },
+    "shadows": [
+      { "name": "button-rest", "value": "0 1px 2px 0 rgb(0 0 0 / 0.05)", "purpose": "Buttons at rest (shadow-sm)." },
+      { "name": "button-hover", "value": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)", "purpose": "Button hover (shadow-md)." }
+    ],
+    "motion": [
+      { "name": "page", "value": "opacity/transform 0.25s ease, translateY(8px)", "purpose": "Route change fade." },
+      { "name": "hover", "value": "color/border 200-300ms", "purpose": "Card and link hover." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action.",
+      "html": "<button class=\"ds-btn-primary\">Download CV</button>",
+      "css": ".ds-btn-primary{background:var(--color-primary);color:#fff;padding:8px 16px;border-radius:8px;font-weight:500;border:0;box-shadow:0 1px 2px rgb(0 0 0/.05);transition:filter .2s,box-shadow .2s}.ds-btn-primary:hover{filter:brightness(1.1);box-shadow:0 4px 6px -1px rgb(0 0 0/.1)}.ds-btn-primary:focus-visible{outline:none;box-shadow:0 0 0 2px color-mix(in oklab,var(--color-primary) 50%,transparent)}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Supporting action.",
+      "html": "<button class=\"ds-btn-secondary\">View CV</button>",
+      "css": ".ds-btn-secondary{background:var(--color-secondary);color:var(--color-content);padding:8px 16px;border-radius:8px;font-weight:500;border:1px solid color-mix(in oklab,var(--color-border) 50%,transparent);transition:background .2s}.ds-btn-secondary:hover{background:var(--color-surface-raised)}"
+    },
+    {
+      "name": "Pinned Project Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Rounded card: screenshot well, number + status, name, type/stack facts.",
+      "html": "<a class=\"ds-card\" href=\"#\"><div class=\"ds-well\"></div><div class=\"ds-meta\"><span>No. 04</span><span>● Active</span></div><h3>LRC Translate</h3><dl><dt>Type</dt><dd>Fullstack</dd><dt>Stack</dt><dd>Go, React</dd></dl></a>",
+      "css": ".ds-card{display:block;padding:16px;border-radius:16px;border:1px solid color-mix(in oklab,var(--color-border) 20%,transparent);background:color-mix(in oklab,var(--color-surface) 30%,transparent);color:var(--color-content);text-decoration:none;transition:border-color .3s}.ds-card:hover{border-color:color-mix(in oklab,var(--color-primary) 40%,transparent)}.ds-card:hover h3{color:var(--color-primary)}.ds-well{aspect-ratio:16/9;border-radius:12px;background:var(--color-surface)}.ds-meta{display:flex;justify-content:space-between;margin-top:12px;font-size:12px}.ds-card dl{display:grid;grid-template-columns:5rem 1fr;font-size:13px;gap:4px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Warm Stage",
+    "overview": "Red works like a stage light on a soft, warm, rounded stage; real photos and project screenshots carry the page.",
+    "keyCharacteristics": [
+      "Warm neutrals with a red-tinted hue in dark mode, never cold grey.",
+      "One red accent; status colors only for status.",
+      "Rounded at every scale.",
+      "Content leads: photos and screenshots are the loudest objects."
+    ],
+    "rules": [
+      { "name": "The Stage Light Rule", "body": "Red marks what the visitor should look at or press next. It never fills large areas except as a faint section wash (≤8% alpha).", "section": "colors" },
+      { "name": "The Overlay Scrim Rule", "body": "Controls sitting on photos use fixed black/white scrims, never theme tokens.", "section": "colors" },
+      { "name": "The Soft Lift Rule", "body": "Surfaces are flat at rest; hover adds a border/color change and at most a small shadow.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep every container rounded (8px controls, 16px cards, 24px washes).",
+      "Do use Kita Red for the next action and for active/hover states only.",
+      "Do let photos and screenshots be the most saturated things on the page.",
+      "Do write all copy in both English and Indonesian."
+    ],
+    "donts": [
+      "Don't use square or near-square corners (4px or less) on cards, frames or filters.",
+      "Don't use gold picture frames, placards or museum wording.",
+      "Don't use theme tokens for controls on top of photos; use fixed scrims.",
+      "Don't add large translate/scale hover motion to new components; hover changes color and border."
+    ]
+  }
+}

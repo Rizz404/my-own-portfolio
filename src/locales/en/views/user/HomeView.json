@@ -2,7 +2,8 @@
   "hero": {
     "greeting": "Hello, I'm",
     "moreButton": "More about me",
-    "downloadCVButton": "Download CV"
+    "downloadCVButton": "Download CV",
+    "viewCVButton": "View CV"
   },
   "latestBlogs": {
     "title": "Latest Blogs",
@@ -10,7 +11,8 @@
     "errorLoad": "Failed to load blogs"
   },
   "latestProjects": {
-    "title": "Featured Projects",
+    "title": "Pinned Projects",
+    "latestTitle": "Latest Projects",
     "viewAll": "View all",
     "errorLoad": "Failed to load projects"
   }
