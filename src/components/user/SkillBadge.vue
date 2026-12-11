@@ -12,8 +12,8 @@ defineProps<{ skill: Skill }>();
     <img
       v-if="skill.logoUrl"
       :src="skill.logoUrl"
-      :alt="skill.name"
-      class="object-contain transition-transform duration-300 size-5 group-hover:scale-110"
+      alt=""
+      class="object-contain transition-transform duration-300 size-5 group-hover:scale-110 dark:rounded-sm dark:bg-content/90 dark:p-0.5"
     />
     <span
       class="text-sm font-medium transition-colors whitespace-nowrap text-content/80 group-hover:text-primary"

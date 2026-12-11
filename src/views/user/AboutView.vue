@@ -33,8 +33,14 @@ const {
   error: skillError,
 } = useSkillsQuery(skillParams);
 
-// * Kelompokin skills per kategori (programming_language, framework, database, tool, other),
-// urutannya ngikutin urutan pertama kali kategori itu muncul di response.
+// * Kelompokin skills per kategori dengan urutan tetap (bahasa -> framework -> database ->
+// tool -> other), bukan urutan response - biar "Other" gak nongol paling atas. Kategori
+// yang gak dikenal ditaruh paling akhir.
+const CATEGORY_ORDER = ["programming_language", "framework", "database", "tool", "other"];
+const categoryRank = (category: string) => {
+  const rank = CATEGORY_ORDER.indexOf(category);
+  return rank === -1 ? CATEGORY_ORDER.length : rank;
+};
 const skillsByCategory = computed(() => {
   const groups = new Map<string, Skill[]>();
   for (const skill of skillResponse.value?.data ?? []) {
@@ -42,7 +48,7 @@ const skillsByCategory = computed(() => {
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key)!.push(skill);
   }
-  return groups;
+  return new Map([...groups].sort(([a], [b]) => categoryRank(a) - categoryRank(b)));
 });
 
 const formatCategoryLabel = (category: string) => {
