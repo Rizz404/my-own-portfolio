@@ -2,6 +2,16 @@
   "title": "Proyek",
   "subtitle": "Kumpulan proyek yang saya kerjakan, beserta teknologi yang digunakan dan solusi yang dikembangkan.",
   "searchPlaceholder": "Cari proyek...",
+  "searchLabel": "Cari proyek berdasarkan nama",
+  "pinnedTitle": "Proyek pilihan",
+  "catalogueTitle": "Proyek lainnya",
+  "catalogueCount": "Total: {count}",
+  "resultCount": "Ditemukan: {count}",
+  "clearFilters": "Hapus pencarian dan filter",
+  "loadMore": "Muat proyek lainnya",
+  "loadingMore": "Memuat…",
+  "loadMoreError": "Gagal memuat proyek berikutnya. Coba lagi.",
+  "allLoaded": "Semua {count} sudah ditampilkan",
   "sort": {
     "newest": "Terbaru",
     "oldest": "Terlama",
@@ -11,11 +21,5 @@
   "empty": {
     "title": "Tidak ada proyek yang ditemukan.",
     "subtitle": "Coba gunakan kata kunci pencarian lainnya."
-  },
-  "pagination": {
-    "prev": "Sebelumnya",
-    "next": "Berikutnya",
-    "page": "Halaman",
-    "of": "dari"
   }
 }

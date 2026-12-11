@@ -2,6 +2,16 @@
   "title": "Projects",
   "subtitle": "A collection of projects I've worked on, highlighting the technologies used and the problems they aim to solve.",
   "searchPlaceholder": "Search projects...",
+  "searchLabel": "Search projects by name",
+  "pinnedTitle": "Pinned projects",
+  "catalogueTitle": "All other projects",
+  "catalogueCount": "Total: {count}",
+  "resultCount": "Found: {count}",
+  "clearFilters": "Clear search and filters",
+  "loadMore": "Load more projects",
+  "loadingMore": "Loading…",
+  "loadMoreError": "Couldn't load more projects. Try again.",
+  "allLoaded": "All {count} shown",
   "sort": {
     "newest": "Newest First",
     "oldest": "Oldest First",
@@ -11,11 +21,5 @@
   "empty": {
     "title": "No projects found.",
     "subtitle": "Try adjusting your search keywords."
-  },
-  "pagination": {
-    "prev": "Previous",
-    "next": "Next",
-    "page": "Page",
-    "of": "of"
   }
 }

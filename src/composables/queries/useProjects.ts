@@ -7,7 +7,7 @@ import type {
 } from "@/types/project";
 import type { SupportedLocale } from "@/i18n";
 import { useI18nStore } from "@/stores/i18nStores";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/vue-query";
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/vue-query";
 import { computed, toValue, type MaybeRefOrGetter } from "vue";
 
 export const projectKeys = {
@@ -67,6 +67,22 @@ export const useProjectsQuery = (params: MaybeRefOrGetter<ProjectQueryParams>) =
     queryFn: () => {
       return projectService.getProjects(toValue(params));
     },
+  });
+};
+
+// * Infinite scroll (halaman Projects publik): `page` di params diabaikan, diatur pageParam.
+// Key tetap di bawah lists() biar ikut ke-invalidate bareng list biasa.
+export const useInfiniteProjectsQuery = (params: MaybeRefOrGetter<ProjectQueryParams>) => {
+  const i18nStore = useI18nStore();
+
+  return useInfiniteQuery({
+    queryKey: computed(
+      () => [...projectKeys.lists(), "infinite", toValue(params), i18nStore.currentLocale] as const,
+    ),
+    queryFn: ({ pageParam }) => projectService.getProjects({ ...toValue(params), page: pageParam }),
+    initialPageParam: 1,
+    getNextPageParam: (lastPage) =>
+      lastPage.pagination.hasNextPage ? lastPage.pagination.currentPage + 1 : undefined,
   });
 };
 

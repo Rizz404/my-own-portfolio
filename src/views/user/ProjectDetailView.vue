@@ -48,9 +48,8 @@ const formatEnumText = (val: string | number) => {
   return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
 };
 
-// * Status badge color: samain skemanya sama ProjectCard.vue (success/warning/danger/
-// info/secondary tergantung status), sebelumnya di sini cuma ada 2 kondisi (primary vs
-// netral) jadi gak konsisten sama badge di ProjectCard pas user lompat dari list ke detail.
+// * Status badge color: success/warning/danger/info/secondary tergantung status (sebelumnya
+// cuma 2 kondisi, primary vs netral).
 const statusBadgeClass = computed(() => {
   const status = String(response.value?.data?.status).toLowerCase();
   switch (status) {
@@ -68,7 +67,7 @@ const statusBadgeClass = computed(() => {
   }
 });
 
-// * Screenshot strip nav: samain kayak carousel di ProjectCard.vue, tapi tetap
+// * Screenshot strip nav: tetap
 // scroll strip (bukan diganti jadi single-image fade) - cuma ditambah tombol
 // & dibuat infinite (loncat balik ke ujung saat sudah mentok).
 const imageStripRef = ref<HTMLDivElement | null>(null);
