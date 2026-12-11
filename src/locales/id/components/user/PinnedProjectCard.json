@@ -1,0 +1,12 @@
+{
+  "imageAlt": "Tangkapan layar {name}",
+  "type": "Jenis",
+  "stack": "Teknologi",
+  "status": {
+    "active": "Aktif",
+    "maintenance": "Dipelihara",
+    "development": "Dalam pengembangan",
+    "inactive": "Tidak aktif",
+    "archived": "Diarsipkan"
+  }
+}
