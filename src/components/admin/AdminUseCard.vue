@@ -58,7 +58,7 @@ function formatLabel(value: string | number) {
         <div
           v-if="selectable"
           class="flex items-center justify-center transition-colors border rounded-md size-5 shrink-0"
-          :class="selected ? 'bg-primary border-primary text-white' : 'border-border bg-background'"
+          :class="selected ? 'bg-primary-solid border-primary text-white' : 'border-border bg-background'"
         >
           <IconCheck v-if="selected" class="size-3.5" />
         </div>

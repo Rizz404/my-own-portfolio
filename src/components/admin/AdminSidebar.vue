@@ -110,7 +110,7 @@ const handleLogout = () => {
     <div class="p-3 border-t border-border/50 shrink-0">
       <div v-if="authStore.user" class="flex items-center gap-3 px-2 py-2 mb-1">
         <div
-          class="flex items-center justify-center overflow-hidden text-sm font-semibold text-white rounded-full size-9 shrink-0 bg-primary"
+          class="flex items-center justify-center overflow-hidden text-sm font-semibold text-white rounded-full size-9 shrink-0 bg-primary-solid"
         >
           <img
             v-if="authStore.user.profilePict"

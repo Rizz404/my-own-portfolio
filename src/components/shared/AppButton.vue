@@ -21,7 +21,7 @@ const buttonClasses = computed(() => {
 
   const variantClasses = {
     primary:
-      "bg-primary text-white shadow-sm hover:brightness-110 hover:shadow-md focus:ring-primary/50 focus:border-primary",
+      "bg-primary-solid text-white shadow-sm hover:brightness-110 hover:shadow-md focus:ring-primary/50 focus:border-primary",
     success:
       "bg-success brightness-90 text-white shadow-sm hover:brightness-110 focus:ring-success/50 focus:border-success",
     danger:
