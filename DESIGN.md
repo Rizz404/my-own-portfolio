@@ -186,7 +186,7 @@ Up to 3 icon links per project from its real links, most convincing first: live 
 Live projects (active or maintained) get a slow expanding ring around the green dot (2.4s, ease-out), so running work stands out; other states are static. The ring is off under reduced motion.
 
 ### Kita Texture
-Halftone dot silhouettes made from background-free cut-outs in ssets/kita/ (un run textures writes public/images/kita/halftone/), filled with Kita Red at 7% (light) / 9% (dark) opacity. Two per page on opposite edges, partly off-screen, size, height and tilt seeded by the route name so each page differs but never jumps; one on small screens. Decorative only: behind content, ria-hidden, no pointer events.
+Halftone dot silhouettes made from background-free cut-outs in ssets/kita/ (un run textures writes public/images/kita/halftone/), filled with Kita Red at 7% (light) / 9% (dark) opacity. One piece per ~700px of page height, capped at 5 (2 on small screens), alternating edges, partly off-screen, 12-34rem wide (bigger pieces sit further off-screen), no image repeated on a page. Size, height and tilt are seeded by the route name and positioned in pixels, so each page differs, never jumps, and pieces only get added as the page grows. Decorative only: behind content, ria-hidden, no pointer events.
 
 ### Tech Stack Logos
 Real logos from the project's stack. Cards and catalogue rows use icon-only tiles with a hover tooltip (cards max 10, rows max 8, then "+N"). In dark mode every logo sits on a light backing so dark marks (GitHub, Express, Next.js) stay visible.

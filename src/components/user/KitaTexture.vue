@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, useTemplateRef } from "vue";
+import { useElementSize } from "@vueuse/core";
 import { useRoute } from "vue-router";
 import halftones from "@/assets/kita-halftones.json";
 
@@ -24,46 +25,57 @@ function seededRandom(seedText: string) {
   };
 }
 
-const pieces = computed(() => {
+// * Batas: maks 5 potong, satu per ~700px tinggi halaman (halaman pendek cukup 1-2), di HP maks 2
+const MAX_PIECES = 5;
+const SPACING = 700; // px
+const layer = useTemplateRef<HTMLElement>("layer");
+const { height } = useElementSize(layer);
+
+// * Kandidat dibuat sekali per route dengan posisi piksel tetap (bukan %), jadi potong yang sudah
+// tampil gak bergeser waktu halaman memanjang setelah data termuat; yang baru tinggal muncul.
+const candidates = computed(() => {
   if (!textures.length) return [];
   const random = seededRandom(String(route.name ?? route.path));
   const between = (min: number, max: number) => min + random() * (max - min);
   const firstSide = random() < 0.5 ? "left" : "right";
-
-  // * Tiga potong per halaman, selang-seling kiri/kanan di pita ketinggian berbeda (atas, tengah,
-  // bawah) dan gambar yang gak berulang. Di layar kecil cuma potong pertama biar gak menumpuk di
-  // belakang teks.
-  const bands: [number, number][] = [
-    [2, 18],
-    [35, 52],
-    [65, 82],
-  ];
   const pool = [...textures];
-  return bands.map(([from, to], index) => {
-    const texture = pool.splice(Math.floor(random() * pool.length), 1)[0] ?? textures[0]!;
+
+  return Array.from({ length: MAX_PIECES }, (_, index) => {
+    if (!pool.length) pool.push(...textures);
+    const texture = pool.splice(Math.floor(random() * pool.length), 1)[0]!;
     const side = index % 2 === 0 ? firstSide : firstSide === "left" ? "right" : "left";
-    const top = between(from, to);
-    const size = between(22, 32); // rem
+    const top = index * SPACING + between(40, 380);
+    const size = between(12, 34); // rem
+    // * Potong besar lebih banyak keluar layar, yang kecil lebih masuk ke dalam
+    const offset = size * between(0.15, 0.4);
     return {
       key: `${index}-${texture.name}`,
-      mobileHidden: index > 0,
+      top,
+      // * HP: cuma potong ke-0 dan ke-2
+      mobileHidden: index % 2 === 1 || index > 2,
       style: {
-        top: `${top}%`,
-        [side]: `${-between(2, 7)}rem`,
+        top: `${top}px`,
+        [side]: `${-offset}rem`,
         width: `${size}rem`,
         aspectRatio: `${texture.width} / ${texture.height}`,
-        transform: `rotate(${between(-12, 12).toFixed(1)}deg)${side === "right" ? " scaleX(-1)" : ""}`,
+        transform: `rotate(${between(-14, 14).toFixed(1)}deg)${side === "right" ? " scaleX(-1)" : ""}`,
         maskImage: `url(/images/kita/halftone/${texture.name}.svg)`,
         WebkitMaskImage: `url(/images/kita/halftone/${texture.name}.svg)`,
       },
     };
   });
 });
+
+// * Tampil hanya yang mulai di dalam halaman (sisakan ruang 200px di bawah), minimal 1
+const pieces = computed(() =>
+  candidates.value.filter((piece, index) => index === 0 || piece.top < height.value - 200),
+);
 </script>
 
 <template>
   <div
-    v-if="pieces.length"
+    v-if="candidates.length"
+    ref="layer"
     class="absolute inset-0 overflow-hidden pointer-events-none -z-10"
     aria-hidden="true"
   >
