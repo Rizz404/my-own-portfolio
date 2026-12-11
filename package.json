@@ -20,7 +20,7 @@
   "dependencies": {
     "@headlessui/vue": "^1.7.23",
     "@lucide/vue": "^1.41.0",
-    "@tanstack/vue-query": "^5.101.4",
+    "@tanstack/vue-query": "^5.108.7",
     "@tiptap/extension-placeholder": "^3.31.4",
     "@tiptap/pm": "^3.31.4",
     "@tiptap/starter-kit": "^3.31.4",
