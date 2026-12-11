@@ -1,0 +1,47 @@
+[
+  {
+    "name": "kita-calm",
+    "width": 72,
+    "height": 72
+  },
+  {
+    "name": "kita-cheer",
+    "width": 72,
+    "height": 82
+  },
+  {
+    "name": "kita-peace",
+    "width": 72,
+    "height": 72
+  },
+  {
+    "name": "kita-point",
+    "width": 72,
+    "height": 72
+  },
+  {
+    "name": "kita-pout",
+    "width": 72,
+    "height": 72
+  },
+  {
+    "name": "kita-shocked",
+    "width": 72,
+    "height": 72
+  },
+  {
+    "name": "kita-smile",
+    "width": 72,
+    "height": 72
+  },
+  {
+    "name": "kita-sparkle",
+    "width": 72,
+    "height": 72
+  },
+  {
+    "name": "kita-wink",
+    "width": 72,
+    "height": 72
+  }
+]
