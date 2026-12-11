@@ -1,7 +1,6 @@
 {
   "imageAlt": "{name} screenshot",
   "type": "Type",
-  "stack": "Stack",
   "status": {
     "active": "Active",
     "maintenance": "Maintained",

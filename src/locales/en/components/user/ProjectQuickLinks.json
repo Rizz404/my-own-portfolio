@@ -1,0 +1,21 @@
+{
+  "open": "Open {link} for {name}",
+  "types": {
+    "demo": "Live demo",
+    "website": "Website",
+    "github": "GitHub",
+    "gitlab": "GitLab",
+    "bitbucket": "Bitbucket",
+    "source_code": "Source code",
+    "playstore": "Google Play",
+    "appstore": "App Store",
+    "npm": "npm",
+    "dockerhub": "Docker Hub",
+    "documentation": "Documentation",
+    "api_docs": "API docs",
+    "figma": "Figma",
+    "video": "Video",
+    "staging": "Staging",
+    "other": "Link"
+  }
+}
