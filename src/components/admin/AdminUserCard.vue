@@ -34,7 +34,7 @@ function handleCardClick() {
 }
 
 const roleBadgeClass = (role: User["role"]) => {
-  return String(role).toUpperCase() === "ADMIN" ? "bg-primary text-white" : "bg-secondary text-content";
+  return String(role).toUpperCase() === "ADMIN" ? "bg-primary-solid text-white" : "bg-secondary text-content";
 };
 </script>
 
@@ -55,7 +55,7 @@ const roleBadgeClass = (role: User["role"]) => {
         <div
           v-if="selectable"
           class="flex items-center justify-center transition-colors border rounded-md size-5 shrink-0"
-          :class="selected ? 'bg-primary border-primary text-white' : 'border-border bg-background'"
+          :class="selected ? 'bg-primary-solid border-primary text-white' : 'border-border bg-background'"
         >
           <IconCheck v-if="selected" class="size-3.5" />
         </div>
@@ -67,7 +67,7 @@ const roleBadgeClass = (role: User["role"]) => {
         />
         <div
           v-else
-          class="flex items-center justify-center overflow-hidden text-sm font-semibold text-white border rounded-full size-11 shrink-0 border-border bg-primary"
+          class="flex items-center justify-center overflow-hidden text-sm font-semibold text-white border rounded-full size-11 shrink-0 border-border bg-primary-solid"
         >
           {{ user.nickname.charAt(0).toUpperCase() }}
         </div>

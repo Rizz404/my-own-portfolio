@@ -90,7 +90,7 @@ const selectLocale = (preference: LocalePreference) => {
         <Menu as="div" class="relative">
           <MenuButton
             :aria-label="t('languageSwitcher.ariaLabel')"
-            class="flex items-center gap-1 p-2 transition-colors rounded-lg text-content/70 hover:bg-surface hover:text-primary focus:outline-none"
+            class="flex items-center gap-1 p-2 transition-colors rounded-lg text-content/70 hover:bg-surface hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
           >
             <IconLanguages class="w-5 h-5" />
             <span class="hidden text-xs font-semibold uppercase sm:inline">{{
@@ -130,7 +130,7 @@ const selectLocale = (preference: LocalePreference) => {
         <button
           @click="themeStore.toggleTheme()"
           aria-label="Toggle Theme"
-          class="p-2 transition-colors rounded-lg text-content/70 hover:bg-surface hover:text-primary focus:outline-none"
+          class="p-2 transition-colors rounded-lg text-content/70 hover:bg-surface hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
         >
           <Transition name="icon-swap" mode="out-in">
             <IconSun v-if="themeStore.currentTheme === 'light'" key="sun" class="w-5 h-5" />

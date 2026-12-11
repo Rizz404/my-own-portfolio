@@ -13,13 +13,17 @@
 
   /* Accent: Warna Utama (Primary)
      Merah rambut/pita Ikuyo Kita — warna identitasnya di Kessoku Band
-     - Tombol Solid (Default): bg-primary text-white
+     - Tombol Solid (Default): bg-primary-solid text-white
      - Hover Tombol Solid: hover:brightness-110 (Gunakan brightness agar background tidak tembus pandang)
      - Active/Klik Tombol Solid: active:brightness-90
      - Tombol Subtle/Soft: bg-primary/10 text-primary
      - Hover Tombol Subtle: hover:bg-primary/20
      - Disabled/Mati: opacity-50 grayscale */
   --color-primary: oklch(0.55 0.19 25);
+  /* Isian merah yang memuat teks putih (tombol solid, badge, avatar). Di dark mode dibuat lebih
+     gelap dari --color-primary supaya teks putih tetap >= 4.5:1; --color-primary sendiri tetap
+     terang di dark mode karena dipakai juga sebagai warna teks/link di atas background gelap. */
+  --color-primary-solid: oklch(0.55 0.19 25);
 
   /* Typography: Teks & Konten (Gunakan Opacity untuk hierarki)
      - Heading/Fokus Utama: text-content (100% solid)
@@ -28,6 +32,11 @@
      - Meta/Tanggal/Keterangan: text-content/60 (Muted sedang)
      - Placeholder/Disabled text: text-content/40 */
   --color-content: oklch(0.18 0.015 25);
+
+  /* Putih/hitam mutlak: --color-*: initial di atas ikut menghapus bawaan Tailwind, jadi
+     text-white / bg-black (overlay foto, teks di atas isian merah) perlu didefinisikan ulang. */
+  --color-white: oklch(1 0 0);
+  --color-black: oklch(0 0 0);
 
   /* Border: Garis Pembatas
      - Border tegas (Input/Card): border-border

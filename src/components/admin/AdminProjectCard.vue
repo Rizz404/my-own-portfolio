@@ -101,7 +101,7 @@ const statusBadgeClass = (status: Project["status"]) => {
         <div
           v-if="selectable"
           class="flex items-center justify-center transition-colors border rounded-md size-5 shrink-0"
-          :class="selected ? 'bg-primary border-primary text-white' : 'border-border bg-background'"
+          :class="selected ? 'bg-primary-solid border-primary text-white' : 'border-border bg-background'"
         >
           <IconCheck v-if="selected" class="size-3.5" />
         </div>
@@ -153,7 +153,7 @@ const statusBadgeClass = (status: Project["status"]) => {
     <div class="flex flex-wrap items-center gap-1.5">
       <span
         v-if="project.pinned"
-        class="inline-flex items-center gap-1 text-[10px] py-1 px-2 font-bold uppercase tracking-wider rounded-md bg-primary text-white"
+        class="inline-flex items-center gap-1 text-[10px] py-1 px-2 font-bold uppercase tracking-wider rounded-md bg-primary-solid text-white"
       >
         <IconPin class="size-3" />
         {{ t("pinned") }}

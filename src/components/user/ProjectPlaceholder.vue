@@ -70,7 +70,7 @@ const logos = computed(() => Object.entries(props.project.techStack ?? {}).slice
         />
         <span
           v-else
-          class="flex items-center justify-center text-lg font-extrabold text-white size-10 rounded-xl bg-primary"
+          class="flex items-center justify-center text-lg font-extrabold text-white size-10 rounded-xl bg-primary-solid"
         >
           {{ project.name.charAt(0) }}
         </span>
