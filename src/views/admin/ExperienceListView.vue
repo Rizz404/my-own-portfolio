@@ -42,7 +42,7 @@ const { confirm } = useConfirm();
 const queryParams = ref<ExperienceQueryParams>({
   ...advancedFilterDefaults("experiences"),
   page: 1,
-  size: 10,
+  size: 12,
   search: "",
   isCurrent: undefined,
   sortBy: ["startDate"],
@@ -89,7 +89,7 @@ const isCurrentOptions = computed(() => [
 // tiap kali queryParams.page berubah (lewat prev/next) biar gak pernah keluar
 // sinkron sama server.
 const pageInput = ref(queryParams.value.page ?? 1);
-const sizeInput = ref(queryParams.value.size ?? 10);
+const sizeInput = ref(queryParams.value.size ?? 12);
 
 watch(
   () => queryParams.value.page,

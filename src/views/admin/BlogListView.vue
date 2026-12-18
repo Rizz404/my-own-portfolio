@@ -35,7 +35,7 @@ const { confirm } = useConfirm();
 const queryParams = ref<BlogQueryParams>({
   ...advancedFilterDefaults("blogs"),
   page: 1,
-  size: 10,
+  size: 12,
   search: "",
   sortBy: ["createdAt"],
   sortDir: ["desc"],
@@ -61,7 +61,7 @@ const deleteMutation = useDeleteBlogMutation();
 // tiap kali queryParams.page berubah (lewat prev/next) biar gak pernah keluar
 // sinkron sama server.
 const pageInput = ref(queryParams.value.page ?? 1);
-const sizeInput = ref(queryParams.value.size ?? 10);
+const sizeInput = ref(queryParams.value.size ?? 12);
 
 watch(
   () => queryParams.value.page,
