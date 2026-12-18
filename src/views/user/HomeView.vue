@@ -18,7 +18,6 @@ import {
   Eye as IconEye,
 } from "@lucide/vue";
 import { useCvFile } from "@/composables/useCvFile";
-import { sortPinned } from "@/utils/project";
 import { fadeUp, staggerDelay } from "@/composables/useMotionPresets";
 import { useT } from "@/composables/useT";
 import { useLocalizedPath } from "@/composables/useLocalizedPath";
@@ -38,9 +37,9 @@ const { withLocale } = useLocalizedPath();
 // } = useBlogsQuery(blogQueryParams);
 
 // * Mode page backend selalu naruh project yang di-pin paling atas (pinnedAt desc), lalu sisanya
-// project terbaru. Ambil 6 biar pinned yang paling awal di-pin tetap kebagian, lalu tampilkan 3.
+// project terbaru. Urutan backend dipertahankan biar pin terbaru selalu kebagian tampil di 3 slot.
 // Belum ada yang di-pin -> otomatis 3 project terbaru.
-const projectQueryParams = ref<ProjectQueryParams>({ page: 1, size: 6 });
+const projectQueryParams = ref<ProjectQueryParams>({ page: 1, size: 3 });
 const {
   data: projectResponse,
   isLoading: isProjectLoading,
@@ -48,7 +47,7 @@ const {
   error: projectError,
 } = useProjectsQuery(projectQueryParams);
 const pinnedProjects = computed(() =>
-  sortPinned((projectResponse.value?.data ?? []).filter((project) => project.pinned)),
+  (projectResponse.value?.data ?? []).filter((project) => project.pinned),
 );
 const hasPinned = computed(() => pinnedProjects.value.length > 0);
 const shownProjects = computed(() =>
