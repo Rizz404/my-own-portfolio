@@ -9,7 +9,7 @@ permissions:
 jobs:
   frontend:
     name: Frontend
-    uses: Rizz404/platform-workflows/.github/workflows/ci-node.yaml@4fec5145f857693915572528db4294e679e4adee
+    uses: Rizz404/platform-workflows/.github/workflows/ci-node.yaml@4c5795c4bcbe34bddd3390ca26895c87e2763bad
     with:
       node-version: '26.15.0'
       package-manager: bun
