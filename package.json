@@ -15,7 +15,8 @@
     "format": "oxfmt src/",
     "textures": "node scripts/kita-halftone.mjs",
     "test": "run-s test:*",
-    "test:filters": "node scripts/test-filtering.mjs"
+    "test:filters": "node scripts/test-filtering.mjs",
+    "test:tech-icons": "node scripts/test-tech-icons.mjs"
   },
   "dependencies": {
     "@headlessui/vue": "^1.7.23",

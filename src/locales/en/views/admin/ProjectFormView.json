@@ -24,9 +24,19 @@
     "empty": "No tech stack added yet.",
     "searchPlaceholder": "Search a technology (e.g. Vue)",
     "remove": "Remove tech stack entry",
-    "searchHint": "Search and pick from the logo catalog - custom names or URLs aren't supported.",
+    "searchHint": "Search and pick from the logo catalog.",
     "searching": "Loading logo catalog...",
-    "noMatches": "No matching logos found."
+    "noMatches": "No matching logos found. Add it manually below.",
+    "manual": {
+      "hint": "Not in the catalog? Enter its name and logo URL.",
+      "name": "Technology name",
+      "namePlaceholder": "Name (e.g. Midtrans)",
+      "url": "Logo URL",
+      "add": "Add",
+      "nameRequired": "Name is required.",
+      "nameDuplicate": "This technology is already added.",
+      "urlInvalid": "Enter a valid logo URL that starts with https://."
+    }
   },
   "links": {
     "title": "Project links",
