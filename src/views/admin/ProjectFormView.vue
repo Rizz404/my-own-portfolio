@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from "vue";
+import { computed, onMounted, reactive, ref, watch } from "vue";
 import { useRoute, useRouter, RouterLink } from "vue-router";
 import { isAxiosError } from "axios";
-import type { z } from "zod";
+import { z } from "zod";
 import {
   ArrowLeft as IconArrowLeft,
   Loader2 as IconLoader,
@@ -134,20 +134,18 @@ function addLinkRow() {
   projectLinkRows.value.push({ type: LinkType.github, url: "" });
 }
 
-// * Tech stack CUMA bisa dipilih dari katalog Devicon (lihat composables/queries/useTechIcons.ts) -
-// admin gak bisa nulis nama/URL logo sendiri, biar techStack yang tersimpan selalu nunjuk ke
-// logo yang beneran ada. Milih satu saran langsung nambahin chip (icon + nama) ke
-// techStackSelections; techStack yang udah kepilih otomatis di-exclude dari hasil pencarian
-// biar gak bisa ke-pilih dobel.
+// * Tech stack dipilih dari katalog logo (lihat composables/queries/useTechIcons.ts), atau
+// ditulis manual lewat addManualTech() kalau gak ada di katalog. Milih satu saran langsung
+// nambahin chip (icon + nama) ke techStackSelections; techStack yang udah kepilih otomatis
+// di-exclude dari hasil pencarian biar gak bisa ke-pilih dobel.
 const { data: techIconsData, isLoading: isTechIconsLoading } = useTechIconsQuery();
 const techSearchQuery = ref("");
 const isTechDropdownOpen = ref(false);
 const techStackSelections = ref<TechIconOption[]>([]);
 
-const techSearchResults = computed(() => {
-  const excludeSlugs = new Set(techStackSelections.value.map((tech) => tech.slug));
-  return searchTechIcons(techIconsData.value, techSearchQuery.value, excludeSlugs);
-});
+const techSearchResults = computed(() =>
+  searchTechIcons(techIconsData.value, techSearchQuery.value, techStackSelections.value),
+);
 
 // * Index suggestion yang lagi di-highlight, buat navigasi keyboard (↑/↓ + Enter) di
 // dropdown pencarian tech stack - biar admin gak wajib gerakin mouse tiap milih.
@@ -179,6 +177,32 @@ function addTechSelection(option: TechIconOption) {
 function selectActiveTechOption() {
   const option = techSearchResults.value[techActiveIndex.value];
   if (option) addTechSelection(option);
+}
+
+const manualTech = reactive({ name: "", url: "" });
+const manualTechErrors = reactive({ name: "", url: "" });
+// * Wajib https - logo http bakal diblokir browser di halaman https (mixed content)
+const manualLogoUrlSchema = z.url({ protocol: /^https$/ });
+
+function addManualTech() {
+  const label = manualTech.name.trim();
+  const iconUrl = manualTech.url.trim();
+  const slug = label.toLowerCase();
+  const isDuplicate = techStackSelections.value.some((tech) => tech.slug === slug);
+
+  manualTechErrors.name = !label
+    ? t("techStack.manual.nameRequired")
+    : isDuplicate
+      ? t("techStack.manual.nameDuplicate")
+      : "";
+  manualTechErrors.url = manualLogoUrlSchema.safeParse(iconUrl).success
+    ? ""
+    : t("techStack.manual.urlInvalid");
+  if (manualTechErrors.name || manualTechErrors.url) return;
+
+  techStackSelections.value.push({ slug, label, iconUrl, altnames: [] });
+  manualTech.name = "";
+  manualTech.url = "";
 }
 
 function removeTechSelection(index: number) {
@@ -625,6 +649,35 @@ const onSubmit = (event?: Event) => {
               </li>
             </ul>
             <p v-else class="px-3 py-2 text-xs text-content/50">{{ t("techStack.noMatches") }}</p>
+          </div>
+        </div>
+
+        <div>
+          <p class="text-xs text-content/50">{{ t("techStack.manual.hint") }}</p>
+          <div class="flex flex-col gap-3 mt-1.5 sm:flex-row sm:items-start">
+            <AppInput
+              v-model="manualTech.name"
+              :aria-label="t('techStack.manual.name')"
+              :placeholder="t('techStack.manual.namePlaceholder')"
+              :error="manualTechErrors.name"
+              autocomplete="off"
+              @keydown.enter.prevent="addManualTech"
+            />
+            <div class="flex-1">
+              <AppInput
+                v-model="manualTech.url"
+                type="url"
+                :aria-label="t('techStack.manual.url')"
+                placeholder="https://example.com/logo.svg"
+                :error="manualTechErrors.url"
+                autocomplete="off"
+                @keydown.enter.prevent="addManualTech"
+              />
+            </div>
+            <AppButton type="button" variant="secondary" @click="addManualTech">
+              <IconPlus class="mr-1 size-4" />
+              {{ t("techStack.manual.add") }}
+            </AppButton>
           </div>
         </div>
 

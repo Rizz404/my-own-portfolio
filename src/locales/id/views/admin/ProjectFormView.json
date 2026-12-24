@@ -24,9 +24,19 @@
     "empty": "Belum ada tech stack yang ditambahkan.",
     "searchPlaceholder": "Cari teknologi (mis. Vue)",
     "remove": "Hapus entri tech stack",
-    "searchHint": "Cari & pilih dari katalog logo - nama atau URL custom gak didukung.",
+    "searchHint": "Cari & pilih dari katalog logo.",
     "searching": "Memuat katalog logo...",
-    "noMatches": "Logo yang cocok gak ketemu."
+    "noMatches": "Logo yang cocok gak ketemu. Tambahkan manual di bawah.",
+    "manual": {
+      "hint": "Gak ada di katalog? Isi nama dan URL logonya.",
+      "name": "Nama teknologi",
+      "namePlaceholder": "Nama (mis. Midtrans)",
+      "url": "URL logo",
+      "add": "Tambah",
+      "nameRequired": "Nama wajib diisi.",
+      "nameDuplicate": "Teknologi ini sudah ditambahkan.",
+      "urlInvalid": "Isi URL logo yang valid dan diawali https://."
+    }
   },
   "links": {
     "title": "Tautan proyek",
