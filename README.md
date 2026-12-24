@@ -46,3 +46,7 @@ npm run build
 ```sh
 npm run lint
 ```
+
+## CI
+
+A change that touches only `*.md` files in the root, `.impeccable/`, `.vscode/`, `assets/kita/`, or `.github/dependabot.yaml` skips lint, tests and build. Keep `non-app-paths` in `.github/workflows/ci.yaml` and the `@source not` lines in `src/assets/main.css` in sync.
