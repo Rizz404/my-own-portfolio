@@ -7,10 +7,25 @@ on:
 permissions:
   contents: read
 jobs:
+  plan:
+    name: PR validation plan
+    permissions:
+      contents: read
+      actions: read
+    uses: Rizz404/platform-workflows/.github/workflows/pr-plan.yaml@e46bcef2fe4f3cd099d37bb0acf90fe393e66088 # v0.10.0
+    with:
+      force-full: false
+      # There is no delivery: a successful gate proves every commit up to it was validated.
+      baseline-job: Build and Test
+      non-app-paths: '["[^/]+\\.md","\\.impeccable/.*","\\.vscode/.*","assets/kita/.*","\\.github/dependabot\\.yaml"]'
+
   frontend:
     name: Frontend
-    uses: Rizz404/platform-workflows/.github/workflows/ci-node.yaml@4c5795c4bcbe34bddd3390ca26895c87e2763bad
+    needs: plan
+    if: ${{ !cancelled() }}
+    uses: Rizz404/platform-workflows/.github/workflows/ci-node.yaml@e46bcef2fe4f3cd099d37bb0acf90fe393e66088 # v0.10.0
     with:
+      skip: ${{ needs.plan.result == 'success' && needs.plan.outputs.app-changed == 'false' }}
       node-version: '26.15.0'
       package-manager: bun
       package-manager-version: '1.4.4'
@@ -19,10 +34,14 @@ jobs:
       run-tests: true
   security:
     name: Source Security
-    uses: Rizz404/platform-workflows/.github/workflows/source-security.yaml@4c5795c4bcbe34bddd3390ca26895c87e2763bad
+    needs: plan
+    if: ${{ !cancelled() }}
+    uses: Rizz404/platform-workflows/.github/workflows/source-security.yaml@e46bcef2fe4f3cd099d37bb0acf90fe393e66088 # v0.10.0
+    with:
+      secrets-only: ${{ needs.plan.result == 'success' && needs.plan.outputs.app-changed == 'false' }}
   test:
     name: Build and Test
-    needs: [frontend, security]
+    needs: [plan, frontend, security]
     if: ${{ always() }}
     runs-on: ubuntu-24.04
     permissions: {}
@@ -31,6 +50,12 @@ jobs:
         env:
           FRONTEND_RESULT: ${{ needs.frontend.result }}
           SECURITY_RESULT: ${{ needs.security.result }}
+          PLAN_RESULT: ${{ needs.plan.result }}
+          APP_CHANGED: ${{ needs.plan.outputs.app-changed }}
         run: |
-          test "$FRONTEND_RESULT" = success
+          set -euo pipefail
           test "$SECURITY_RESULT" = success
+          # The plan must succeed: this job is the baseline the next run compares against.
+          test "$PLAN_RESULT" = success
+          if [[ "$APP_CHANGED" == false && "$FRONTEND_RESULT" == skipped ]]; then exit 0; fi
+          test "$FRONTEND_RESULT" = success

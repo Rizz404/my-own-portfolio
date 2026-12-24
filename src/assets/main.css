@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+/* Documentation is not a source of class names. Keep in sync with non-app-paths in .github/workflows/ci.yaml. */
+@source not "../../*.md";
+@source not "../../.impeccable";
+@source not "../../.vscode";
+@source not "../../.github";
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
