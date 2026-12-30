@@ -23,7 +23,7 @@ jobs:
     name: Frontend
     needs: plan
     if: ${{ !cancelled() }}
-    uses: Rizz404/platform-workflows/.github/workflows/ci-node.yaml@e46bcef2fe4f3cd099d37bb0acf90fe393e66088 # v0.10.0
+    uses: Rizz404/platform-workflows/.github/workflows/ci-node.yaml@642e0bdd293d94ae9bfbcf90eee368568ecefb03 # v0.11.0
     with:
       skip: ${{ needs.plan.result == 'success' && needs.plan.outputs.app-changed == 'false' }}
       node-version: '26.15.0'
