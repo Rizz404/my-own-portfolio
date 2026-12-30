@@ -59,7 +59,7 @@
     "typescript": "~5.9.3",
     "unplugin-icons": "^23.0.1",
     "vite": "^7.3.8",
-    "vite-plugin-vue-devtools": "^8.1.0",
+    "vite-plugin-vue-devtools": "^8.2.1",
     "vue-tsc": "^3.2.6"
   },
   "engines": {
